@@ -448,15 +448,19 @@ export function AskDreamyOverlay() {
                 isHopping ? "animate-dreamy-hop" : ""
               }`}
             >
-              <DreamyMascot
-                size="sm"
-                mood={mascotMood}
-                isDragging={isDragging}
-                isWaving={isWaving}
-                tiltDeg={tiltDeg}
-                triggerEntrance={entranceCount}
-                className="pointer-events-none"
-              />
+              {/* Only once placed: the key above changes then, and everything inside is built
+                  again. Starting the 3D Dreamy before that set him up twice (two loops). */}
+              {isReady && (
+                <DreamyMascot
+                  size="sm"
+                  mood={mascotMood}
+                  isDragging={isDragging}
+                  isWaving={isWaving}
+                  tiltDeg={tiltDeg}
+                  triggerEntrance={entranceCount}
+                  className="pointer-events-none"
+                />
+              )}
             </div>
           </div>
         </div>

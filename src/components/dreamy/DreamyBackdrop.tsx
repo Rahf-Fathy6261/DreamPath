@@ -34,14 +34,33 @@ export function DreamyBackdrop() {
       });
     }
 
+    // The star colour comes from the theme. Read it once and again when the theme changes, not on
+    // every frame: reading styles each frame makes the browser recalculate them.
+    let starColor = "";
+    const readColor = () => {
+      starColor = getComputedStyle(canvas).getPropertyValue("--color-backdrop-1");
+    };
+    readColor();
+    const themeWatch = new MutationObserver(readColor);
+    themeWatch.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
+
+    // The stars twinkle slowly, so 30 frames a second is plenty (fast screens ask for up to 240).
+    const FRAME_MS = 1000 / 30;
+    let lastDraw = 0;
     let clock = 0;
     const render = (now: number) => {
       animId = requestAnimationFrame(render);
+      const elapsed = now - lastDraw;
+      if (document.hidden || elapsed < FRAME_MS - 1) return;
+      lastDraw = now - (elapsed % FRAME_MS);
       clock = now;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       // Draw subtle twinkling pastel sparkles
-      ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--color-backdrop-1");
+      ctx.fillStyle = starColor;
       stars.forEach((s) => {
         const opacity = 0.12 + 0.3 * Math.pow(0.5 + 0.5 * Math.sin(s.phase + clock * s.speed), 2);
         ctx.globalAlpha = opacity;
@@ -55,6 +74,7 @@ export function DreamyBackdrop() {
 
     return () => {
       cancelAnimationFrame(animId);
+      themeWatch.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, []);
