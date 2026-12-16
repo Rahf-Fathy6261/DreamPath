@@ -55,7 +55,7 @@ export function DreamyBackdrop() {
       animId = requestAnimationFrame(render);
       const elapsed = now - lastDraw;
       if (document.hidden || elapsed < FRAME_MS - 1) return;
-      lastDraw = now - (elapsed % FRAME_MS);
+      lastDraw = now - (Math.max(0, elapsed - FRAME_MS) % FRAME_MS);
       clock = now;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
