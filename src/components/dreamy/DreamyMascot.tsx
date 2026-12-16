@@ -503,7 +503,8 @@ export function DreamyMascot({
             animId = requestAnimationFrame(renderFrame);
             const elapsed = now - lastDraw;
             if (document.hidden || elapsed < FRAME_MS - 1) return;
-            lastDraw = now - (elapsed % FRAME_MS); // keeps an even pace on 75 or 144 Hz screens too
+            // Even pace on 75 or 144 Hz screens too; a frame up to 1 ms early restarts the count.
+            lastDraw = now - (Math.max(0, elapsed - FRAME_MS) % FRAME_MS);
 
             const dt = Math.min(0.05, (now - s.last) / 1000);
             const t = now / 1000;
