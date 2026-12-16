@@ -69,8 +69,12 @@ export function DreamyMascot({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let animId: number;
+    let animId = 0;
     let blinkTimer: NodeJS.Timeout;
+    // The model loads in the background. If Dreamy is removed before it arrives, the load must not
+    // start a render loop: nothing would ever stop it, and each leftover loop keeps drawing.
+    let disposed = false;
+    let removePointer: (() => void) | null = null;
     let renderer: THREE.WebGLRenderer;
     let scene: THREE.Scene;
     let camera: THREE.PerspectiveCamera;
@@ -270,6 +274,7 @@ export function DreamyMascot({
       loader.load(
         "/models/dreamy.glb",
         (gltf) => {
+          if (disposed) return;
           const model = gltf.scene;
           const rig = new THREE.Group();
           rig.add(model);
@@ -443,11 +448,26 @@ export function DreamyMascot({
           // ---------------------------------------------------------------- pointer eye-tracking
           let ptrX = window.innerWidth / 2;
           let ptrY = window.innerHeight / 2;
+          // Where the canvas is on screen. Measured when the pointer moves (Dreamy is dragged
+          // with the pointer too), the page scrolls or the window resizes, not on every frame:
+          // measuring forces the page to lay out.
+          let rect = canvas.getBoundingClientRect();
+          const measure = () => {
+            rect = canvas.getBoundingClientRect();
+          };
           const onPointerMove = (e: PointerEvent) => {
             ptrX = e.clientX;
             ptrY = e.clientY;
+            measure();
           };
           window.addEventListener("pointermove", onPointerMove, { passive: true });
+          window.addEventListener("scroll", measure, { passive: true, capture: true });
+          window.addEventListener("resize", measure);
+          removePointer = () => {
+            window.removeEventListener("pointermove", onPointerMove);
+            window.removeEventListener("scroll", measure, { capture: true });
+            window.removeEventListener("resize", measure);
+          };
 
           // ---------------------------------------------------------------- intro 360° spin & overshoot
           let entranceProgress = 0; // 0 to 1
@@ -473,10 +493,17 @@ export function DreamyMascot({
           const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
           const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-          // ---------------------------------------------------------------- render loop (60fps native)
+          // ------------------------------------------------------- render loop (at most 60fps)
+          // The browser asks for a frame as often as the screen refreshes (120 to 240 times a
+          // second on fast monitors). Dreamy looks the same at 60, so extra frames are skipped.
+          const FRAME_MS = 1000 / 60;
+          let lastDraw = 0;
           const renderFrame = (now: number) => {
+            if (disposed) return;
             animId = requestAnimationFrame(renderFrame);
-            if (document.hidden) return;
+            const elapsed = now - lastDraw;
+            if (document.hidden || elapsed < FRAME_MS - 1) return;
+            lastDraw = now - (elapsed % FRAME_MS); // keeps an even pace on 75 or 144 Hz screens too
 
             const dt = Math.min(0.05, (now - s.last) / 1000);
             const t = now / 1000;
@@ -509,7 +536,7 @@ export function DreamyMascot({
               ty = 0.4 + Math.sin(t * 2.4) * 0.06;
               tp = -0.4;
             } else if (activeMood !== "surprised" && canvas) {
-              const r = canvas.getBoundingClientRect();
+              const r = rect;
               headNdc.set(0, FACE_Y, 0).project(camera);
               const hx = r.left + (headNdc.x * 0.5 + 0.5) * r.width;
               const hy = r.top + (-headNdc.y * 0.5 + 0.5) * r.height;
@@ -630,21 +657,21 @@ export function DreamyMascot({
           };
 
           animId = requestAnimationFrame(renderFrame);
-
-          return () => {
-            window.removeEventListener("pointermove", onPointerMove);
-          };
         },
         undefined,
         (err) => {
+          if (disposed) return;
           console.warn("Failed to load dreamy.glb, using 2D avatar fallback:", err);
           setHasWebGlError(true);
         }
       );
 
       return () => {
+        disposed = true;
         cancelAnimationFrame(animId);
         clearTimeout(blinkTimer);
+        removePointer?.();
+        restartEntranceSpinRef.current = null;
         window.removeEventListener("resize", handleResize);
         renderer.dispose();
       };
