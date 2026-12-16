@@ -1,5 +1,7 @@
 # DreamPath
 
+> Group project for WIA2010 Human Computer Interaction, Universiti Malaya. My part: built the **Ask Dreamy** chatbot and designed the **leaderboard** page. Main code by Wong Yik Sheng.
+
 A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian secondary school students aged 13–17 (Nebula tier). Built with Next.js App Router, React 19, TypeScript, Tailwind CSS v4, Zustand, Zod, and Supabase.
 
 ## Setup
