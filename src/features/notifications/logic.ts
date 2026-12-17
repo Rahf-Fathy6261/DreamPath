@@ -1,5 +1,5 @@
 import { getQuizzesByCareer } from "@/content/quizzes";
-import { getScenariosByCareer } from "@/content/scenarios";
+import { getSimulationsByCareer } from "@/content/scenarios";
 import { getStudiesByCareer } from "@/content/studies";
 import { computeLevel } from "@/features/progression/math";
 
@@ -48,7 +48,7 @@ export function buildNotifications(input: NotificationInput): ProgressNotificati
   const groups: [NotificationKind, string, Activity[]][] = [
     ["lesson", "/modes/study", getStudiesByCareer(careerId)],
     ["quiz", "/modes/quiz", getQuizzesByCareer(careerId)],
-    ["scenario", "/simulation", getScenariosByCareer(careerId)],
+    ["scenario", "/simulation", getSimulationsByCareer(careerId)],
   ];
 
   let remaining = 0;

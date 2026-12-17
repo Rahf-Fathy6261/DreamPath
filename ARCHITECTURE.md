@@ -44,6 +44,7 @@ src/
 │   ├── dreamy-kb.ts              # Ask Dreamy structured answers & Malaysian uni/SPM routes
 │   ├── onboarding-quiz.ts        # 8-question quiz, trait/subject weights matrix, EN/BM match templates
 │   ├── scenarios/                # One file per career (<careerId>.ts) + index registry
+│   ├── shifts/                   # Patients for the Night Shift game
 │   ├── quizzes/                  # One file per career (<careerId>.ts) + index registry
 │   ├── studies/                  # One file per career (<careerId>.ts) + index registry
 │   └── schemas.ts                # Zod schemas validating all content at test/build time
@@ -54,7 +55,7 @@ src/
 │   ├── dreamy/                   # AskDreamyOverlay, DreamyMascot (Three.js), intent matcher, cards
 │   ├── leaderboard/              # Public leaderboard query, podium, filterable table
 │   ├── onboarding/               # 6-step onboarding views (Entry, AcademicProfile, Invite, Quiz, Results, Confirm)
-│   ├── practice/                 # StudyReader, QuizPlayer, ScenarioPlayer (graph walker)
+│   ├── practice/                 # StudyReader, QuizPlayer, ScenarioPlayer (graph walker), night-shift/ (game)
 │   ├── profile/                  # Student profile stats, skills breakdown, opt-in, retake-quiz & switch-career
 │   ├── progression/              # Pure XP, level, star, and salary math + Zustand store + Supabase sync
 │   └── settings/                 # Language switch, audio/motion prefs, DeleteAccountModal

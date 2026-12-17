@@ -56,7 +56,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/modes`                   | **Done**    | Practice hub with level progress and real activity counts for the active career, in `en`/`ms`.                                                                                                         |
 | `/modes/study`             | **Done**    | Lesson reader with key terms, read-aloud and a one-time XP reward.                                                                                                                                     |
 | `/modes/quiz`              | **Done**    | 5-question player with instant feedback, stars and XP.                                                                                                                                                 |
-| `/simulation`              | **Done**    | Data-driven multi-node scenario player. Choice XP is shown after choosing.                                                                                                                             |
+| `/simulation`              | **Done**    | Nursing opens with **Night Shift**, a playable ward game (Section 6.4). Other careers use the multi-node scenario player; choice XP is shown after choosing.                                           |
 | `/leaderboard`             | **Done**    | Labelled dummy players, plus opted-in accounts from Supabase; career filter; `en`/`ms`.                                                                                                                |
 | `/profile`                 | **Done**    | Level, salary, skills, activity count, leaderboard opt-in, retake quiz, switch career, Resume Builder link.                                                                                            |
 | `/settings`                | **Done**    | Language, read-aloud, sound effects, reduce motion, sign out and delete (Section 9).                                                                                                                   |
@@ -86,6 +86,7 @@ Every XP gain routes through pure domain functions. Activity completions are **i
 - **Quiz (5 questions):** `Quiz XP = 20 + (correctCount × 8)` → range `20 XP` (0/5) to `60 XP` (5/5).
   - **Star Rating:** `3★` if `>= 80%` (4–5/5), `2★` if `60%–79%` (3/5), `1★` if `< 60%` (0–2/5).
 - **Simulation Scenario:** Sum of unique visited choice `xp` + terminal node `xp` (max ~`120 XP` per scenario).
+- **Simulation Game (Night Shift):** `+115 XP` once, on finishing all three rounds, whatever the stars (problem-solving `45`, communication `35`). A failed round pays nothing and can be retried at once.
 - **Daily Quest:** `+80 XP` once per quest ID. It unlocks after the student completes any lesson, quiz or scenario in the active career (current quest ID `quest-btn-1`; it does not reset each day).
 - **Level Formula:** `Level = Math.max(1, Math.floor(totalXp / 300) + 1)` (next level every `300 XP`).
 
@@ -110,7 +111,7 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
 ### 6.3 Onboarding Career Matching Rules
 
 - **Allowed Education Levels:** **Form 1 to Form 5** (ages 13–17). The owner widened the audience from Form 1–5. Practice content was first written for ages 13–17 and needs review for Form 4–5.
-- **Subjects & Quiz Inputs:** Student picks 2–3 of 6 subjects (`Mathematics`, `Science`, `Computing & Tech`, `Languages`, `Art & Design`, `Business & Economics`) and answers 8 scenario-style questions covering work preferences, problem-solving style, and interests. Each chosen option adds `+2` to its primary trait and `+1` to its secondary trait across 5 traits: `AN` (Analytical), `CR` (Creative), `SO` (Social), `BU` (Builder), `EN` (Entrepreneurial).
+- **Subjects & Quiz Inputs:** Student picks 2–3 of 6 subjects (`Mathematics`, `Science`, `Computing & Tech`, `Languages`, `Art & Design`, `Business & Economics`) and answers 8 questions about everyday moments (a trip, a free Saturday, a new game). Questions and answers never name a job, tool or workplace, so the matches are not given away. Each chosen option adds `+2` to its primary trait and `+1` to its secondary trait across 5 traits: `AN` (Analytical), `CR` (Creative), `SO` (Social), `BU` (Builder), `EN` (Entrepreneurial).
 - **Scoring Formula (All 10 App Careers):**
   1. `traitDot = sum(userTraits[t] * career.traitWeights[t])`; `traitNorm = maxTraitDot > 0 ? traitDot / maxTraitDot : 0`.
   2. `subjectPts = sum(career.subjectWeights[s] ?? 0)` for selected subjects; `subjectNorm = subjectPts / (3 * selectedSubjects.length)`.
@@ -145,6 +146,18 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
   5. `/onboarding/results` (Career Matching): Top 3 career cards (`#1 Best Match`, `#2`, `#3`) with `%` match, `"Estimated (MY)"` salary range + `salarySource`, top 3 skills, bilingual template match reason, **Choose This Career** → `/onboarding/confirm`, or **Retake the quiz** → `/onboarding/quiz`.
   6. `/onboarding/confirm` (Confirmation): "Are you sure?" summary card; confirming commits `education_level`, `favourite_subjects`, and `active_career_id` and opens `/`. Retaking from `/profile` enters `/onboarding/quiz` directly using saved `education_level` and `favourite_subjects`.
 
+### 6.4 Simulation Games
+
+- **Status:** Night Shift (Healthcare & Nursing) is built. The games for the other nine careers wait for feedback from 3–5 students.
+- **Goal:** the player has 4 beds (one is a side room) and 2 nurses. Patients say how they feel; only a check shows their real readings. Sick patients need a bed and a nurse, minor ones go to the morning clinic.
+- **Rounds:** 1 teaches checking, 2 adds infections that need the side room, 3 adds ambulances that need both nurses. Patients are drawn at random from 32, so replays differ.
+- **Failing:** two patients sent to intensive care ends the round, with an explanation and an instant retry. Nobody dies.
+- **Mistakes:** intensive care `2`; walked out, wrongly sent to the clinic, infection spread, or a bed used for a minor problem `1`. A failed attempt counts as `2`. Stars: `3★` for 0–1, `2★` for 2–4, otherwise `1★`. Stars are shown, not saved.
+- **Relaxed mode:** time stops while a nurse is free.
+- **Reflection:** the game ends by asking if the student would enjoy this work. The answer is not saved.
+- **Access:** everything that can be dragged can also be tapped or used from a keyboard. Tabbing away pauses the game.
+- **Content review:** the patients and medical facts are AI-drafted and simplified. A nurse and a Bahasa Malaysia reviewer must check them before content freeze.
+
 ---
 
 ## 7. Data Schemas (Validated by Zod)
@@ -155,6 +168,7 @@ All content lives in typed data modules (`src/content/`), never hardcoded in pag
   `id`, `family` (`technology|engineering|healthcare|finance|sustainability|construction|business`), `icon`, `baseSalary` (RM/mo), `salaryRange: { entry: [min, max], mid: [min, max], senior: [min, max] }`, `coreSkills: SkillId[]`, `i18n: Record<'en'|'ms', { title, subtitle, description, marketDemand, growthTrend, topSkills (exactly 3), spmSubjects, preUPaths, degreePathway, uniExamples, salaryRange, salarySource }>`. `i18n.*.salaryRange` is the displayed starting-salary text (with any notes) and must match `salaryRange.entry`.
 - **`DreamyCareerEntry`** (`src/content/dreamy-kb.ts`, built from the catalog):
   `careerId`, `salaryRange`, `estimatedBadge: "Estimated (MY)"`, `keywords` (EN/BM question triggers), `i18n: Record<'en'|'ms', { title, subtitle, summary, matchReason, salarySource }>`, `routes` (university routes with SPM requirements, Pre-U, and degree in both languages).
+- **`ShiftCase`** (`src/content/shifts/night-shift.ts`): `id`, `tier: 'danger'|'urgent'|'minor'`, `contagious?`, `ambulance?`, `vitals`, `i18n: Record<'en'|'ms', { name, words, sign, truth }>`.
 - **`Scenario`** (`src/content/scenarios/<careerId>.ts`):
   `id`, `careerId`, `startNodeId`, `i18n: Record<'en'|'ms', { title, categoryBadge, description }>`, `nodes: ScenarioNode[]`.
   Each `ScenarioNode` has `nodeId`, `type: 'decision'|'mentor'|'terminal'`, `i18n: Record<'en'|'ms', { prompt, npcName?, npcRole?, npcDialogue? }>`, `choices?: { choiceId, nextNodeId, isCorrect, skillImpacts: { skillId, xp, competencyDelta }[], i18n: Record<'en'|'ms', { label, explanation }> }[]`, `terminalOutcome?: { stars: 1|2|3, xpReward, i18n: Record<'en'|'ms', { title, summary }> }`.

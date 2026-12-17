@@ -6,7 +6,7 @@ import { ArrowLeft, Download, RefreshCw, Square, SquareCheck } from "lucide-reac
 import { CAREERS, getCareerById } from "@/content/careers";
 import { copy } from "@/content/i18n/sections/resume";
 import { getQuizzesByCareer } from "@/content/quizzes";
-import { getScenariosByCareer } from "@/content/scenarios";
+import { getSimulationsByCareer } from "@/content/scenarios";
 import { getStudiesByCareer } from "@/content/studies";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
@@ -33,7 +33,7 @@ export function ResumeBuilderView() {
     ? text.progressLine(
         countDone(CAREERS.flatMap((c) => getStudiesByCareer(c.id))),
         countDone(CAREERS.flatMap((c) => getQuizzesByCareer(c.id))),
-        countDone(CAREERS.flatMap((c) => getScenariosByCareer(c.id))),
+        countDone(CAREERS.flatMap((c) => getSimulationsByCareer(c.id))),
         totalXp
       )
     : "";
