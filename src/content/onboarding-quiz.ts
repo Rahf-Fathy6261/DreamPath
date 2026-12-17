@@ -14,11 +14,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-1",
       i18n: {
-        en: { prompt: "In a school group project, which role feels most natural to you?" },
-        ms: {
-          prompt:
-            "Dalam projek berkumpulan sekolah, peranan manakah paling semula jadi untuk anda?",
-        },
+        en: { prompt: "Your class trip gets rained out. What do you do?" },
+        ms: { prompt: "Lawatan kelas anda terganggu kerana hujan. Apakah yang anda buat?" },
       },
       options: [
         {
@@ -27,8 +24,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "BU",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: "Building the app, prototype, or working model" },
-            ms: { label: "Membina aplikasi, prototaip, atau model yang berfungsi" },
+            en: { label: "Set up a game with whatever is on the bus" },
+            ms: { label: "Sediakan permainan dengan apa-apa yang ada di dalam bas" },
           },
         },
         {
@@ -37,8 +34,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Designing the look, slides, and story for the team" },
-            ms: { label: "Mereka bentuk paparan, slaid, dan jalan cerita pasukan" },
+            en: { label: "Start a silly story and let everyone add a line" },
+            ms: { label: "Mulakan cerita lucu dan minta semua orang sambung" },
           },
         },
         {
@@ -47,8 +44,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Presenting to the class and organizing teammates" },
-            ms: { label: "Membentang di hadapan kelas dan menyelaraskan rakan" },
+            en: { label: "Get the quiet ones to join in with the rest" },
+            ms: { label: "Ajak rakan yang senyap untuk turut serta" },
           },
         },
         {
@@ -57,8 +54,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: "Checking facts, testing errors, and verifying details" },
-            ms: { label: "Menyemak fakta, menguji ralat, dan mengesahkan perincian" },
+            en: { label: "Work out what we can still fit in before the bus leaves" },
+            ms: { label: "Kira apa yang masih sempat dibuat sebelum bas bertolak" },
           },
         },
       ],
@@ -66,8 +63,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-2",
       i18n: {
-        en: { prompt: "When something breaks or goes wrong, what do you do first?" },
-        ms: { prompt: "Apabila sesuatu rosak atau bermasalah, apakah tindakan pertama anda?" },
+        en: { prompt: "You and a friend are lost in a new place. What comes first?" },
+        ms: { prompt: "Anda dan rakan tersesat di tempat baharu. Apakah tindakan pertama anda?" },
       },
       options: [
         {
@@ -76,8 +73,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: "Trace the steps logically to find the root cause" },
-            ms: { label: "Jejak langkah secara logik untuk mencari punca utama" },
+            en: { label: "Retrace our steps to find where we went wrong" },
+            ms: { label: "Jejak semula langkah untuk cari di mana kami tersilap" },
           },
         },
         {
@@ -86,8 +83,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: "Ask people affected how they feel and what happened" },
-            ms: { label: "Tanya pihak terlibat tentang keadaan dan apa yang berlaku" },
+            en: { label: "Check that my friend is okay, then talk it through" },
+            ms: { label: "Pastikan rakan saya okey, kemudian berbincang" },
           },
         },
         {
@@ -96,8 +93,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: "Sketch a fresh workaround or new way to solve it" },
-            ms: { label: "Lakar alternatif baharu atau cara kreatif menyelesaikannya" },
+            en: { label: "Try an interesting side street and see where it goes" },
+            ms: { label: "Cuba lorong yang menarik dan lihat ke mana arahnya" },
           },
         },
         {
@@ -106,8 +103,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "EN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Take charge and coordinate who handles each task" },
-            ms: { label: "Ambil alih dan selaraskan siapa menguruskan setiap tugas" },
+            en: { label: "Pick a direction and get us both moving" },
+            ms: { label: "Pilih satu arah dan ajak rakan terus bergerak" },
           },
         },
       ],
@@ -115,8 +112,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-3",
       i18n: {
-        en: { prompt: "Which weekend activity sounds the most fun to you?" },
-        ms: { prompt: "Aktiviti hujung minggu manakah yang paling menyeronokkan bagi anda?" },
+        en: { prompt: "You suddenly have a free Saturday. What sounds best?" },
+        ms: { prompt: "Tiba-tiba hari Sabtu anda lapang. Apakah yang paling menarik?" },
       },
       options: [
         {
@@ -125,8 +122,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "BU",
           secondaryTrait: "CR",
           i18n: {
-            en: { label: "Coding a mini-game or tinkering with gadgets" },
-            ms: { label: "Menulis kod permainan mini atau mencuba gajet" },
+            en: { label: "Finally making or fixing the thing I keep putting off" },
+            ms: { label: "Akhirnya buat atau baiki benda yang asyik tertangguh" },
           },
         },
         {
@@ -135,8 +132,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Planning a small DIY project and crafting it by hand" },
-            ms: { label: "Merancang projek DIY kecil dan menghasilkannya sendiri" },
+            en: { label: "Starting something new just to see how it turns out" },
+            ms: { label: "Mulakan sesuatu yang baharu dan lihat hasilnya" },
           },
         },
         {
@@ -145,8 +142,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Joining a debate club or solving mystery puzzles" },
-            ms: { label: "Menyertai kelab debat atau menyelesaikan teka-teki misteri" },
+            en: { label: "Guessing the ending of a mystery before my friends do" },
+            ms: { label: "Teka penamat cerita misteri sebelum rakan-rakan saya" },
           },
         },
         {
@@ -155,8 +152,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: "Volunteering at a community or health awareness booth" },
-            ms: { label: "Menjadi sukarelawan di gerai komuniti atau kesihatan" },
+            en: { label: "Helping a friend or relative get something done" },
+            ms: { label: "Bantu rakan atau saudara siapkan sesuatu" },
           },
         },
       ],
@@ -164,8 +161,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-4",
       i18n: {
-        en: { prompt: "What kind of challenge excites you the most?" },
-        ms: { prompt: "Cabaran jenis apakah yang paling mengujakan anda?" },
+        en: { prompt: "What makes you lose track of time?" },
+        ms: { prompt: "Apakah yang membuat anda lupa masa?" },
       },
       options: [
         {
@@ -174,8 +171,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "CR",
           i18n: {
-            en: { label: "Cracking a tricky logic or science problem" },
-            ms: { label: "Memecahkan masalah logik atau sains yang mencabar" },
+            en: { label: "A puzzle that does not make sense yet" },
+            ms: { label: "Teka-teki yang masih belum masuk akal" },
           },
         },
         {
@@ -184,8 +181,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Helping someone understand a difficult topic or feel better" },
-            ms: { label: "Membantu seseorang memahami topik sukar atau berasa lebih baik" },
+            en: { label: "A long talk where someone really opens up" },
+            ms: { label: "Perbualan panjang apabila seseorang meluahkan isi hati" },
           },
         },
         {
@@ -194,8 +191,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: "Turning a blank page into an intuitive, beautiful design" },
-            ms: { label: "Menukar halaman kosong menjadi reka bentuk yang kemas dan menarik" },
+            en: { label: "Changing small details until it looks just right" },
+            ms: { label: "Ubah perincian kecil sehingga nampak sempurna" },
           },
         },
         {
@@ -204,8 +201,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "EN",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: "Launching a small school stall or club initiative" },
-            ms: { label: "Melancarkan gerai kecil atau inisiatif kelab di sekolah" },
+            en: { label: "Getting a plan going when others say it won't work" },
+            ms: { label: "Jayakan rancangan yang orang lain kata mustahil" },
           },
         },
       ],
@@ -213,8 +210,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-5",
       i18n: {
-        en: { prompt: "Where do you picture yourself doing your best work?" },
-        ms: { prompt: "Di manakah anda membayangkan diri melakukan kerja terbaik anda?" },
+        en: { prompt: "Your friends are all learning a new game. What are you like?" },
+        ms: { prompt: "Rakan-rakan anda sedang belajar permainan baharu. Bagaimanakah gaya anda?" },
       },
       options: [
         {
@@ -223,8 +220,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "BU",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: "A collaborative tech workspace with screens and whiteboards" },
-            ms: { label: "Ruang kerja teknologi kolaboratif dengan skrin dan papan putih" },
+            en: { label: "I try every button until I know how it works" },
+            ms: { label: "Saya cuba semua butang sehingga faham caranya" },
           },
         },
         {
@@ -233,8 +230,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: "A clinic, hospital, or lab helping patients directly" },
-            ms: { label: "Klinik, hospital, atau makmal yang membantu pesakit secara langsung" },
+            en: { label: "I notice who is stuck and help them catch up" },
+            ms: { label: "Saya perasan siapa yang tersekat dan bantu mereka" },
           },
         },
         {
@@ -243,8 +240,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "A bank, data office, or cybersecurity operations room" },
-            ms: { label: "Bank, pejabat data, atau bilik operasi keselamatan siber" },
+            en: { label: "I learn the rules first, then explain them to the others" },
+            ms: { label: "Saya fahami peraturan dahulu, kemudian terangkan" },
           },
         },
         {
@@ -253,8 +250,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "A construction site, solar farm, or busy logistics hub" },
-            ms: { label: "Tapak pembinaan, ladang solar, atau hab logistik yang sibuk" },
+            en: { label: "I try odd moves nobody else has thought of" },
+            ms: { label: "Saya cuba langkah pelik yang tiada orang terfikir" },
           },
         },
       ],
@@ -262,8 +259,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-6",
       i18n: {
-        en: { prompt: "How do you prefer to learn a brand-new skill?" },
-        ms: { prompt: "Bagaimanakah cara anda suka mempelajari kemahiran baharu?" },
+        en: { prompt: "You are cooking a dish for the first time. How does it go?" },
+        ms: { prompt: "Anda memasak satu hidangan buat kali pertama. Bagaimanakah caranya?" },
       },
       options: [
         {
@@ -272,8 +269,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "BU",
           secondaryTrait: "CR",
           i18n: {
-            en: { label: "Hands-on trial and error until it works" },
-            ms: { label: "Cuba jaya secara praktikal sehingga berjaya" },
+            en: { label: "I start straight away and fix it as I go" },
+            ms: { label: "Saya terus mula dan betulkan sambil memasak" },
           },
         },
         {
@@ -282,8 +279,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Reading clear rules, evidence, and case examples" },
-            ms: { label: "Membaca peraturan, bukti, dan contoh kes yang jelas" },
+            en: { label: "I follow every step and ask someone if I'm unsure" },
+            ms: { label: "Saya ikut setiap langkah dan tanya jika tidak pasti" },
           },
         },
         {
@@ -292,8 +289,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Observing visual demos and experimenting with style" },
-            ms: { label: "Menonton demo visual dan bereksperimen dengan gaya" },
+            en: { label: "I change the recipe to suit the people eating it" },
+            ms: { label: "Saya ubah resipi mengikut selera orang yang makan" },
           },
         },
         {
@@ -302,8 +299,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "EN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Discussing ideas out loud with mentors and peers" },
-            ms: { label: "Berbincang idea secara langsung dengan mentor dan rakan" },
+            en: { label: "I get people into the kitchen and share out the jobs" },
+            ms: { label: "Saya ajak orang lain ke dapur dan bahagikan tugas" },
           },
         },
       ],
@@ -311,8 +308,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-7",
       i18n: {
-        en: { prompt: "Which compliment from a teacher makes you proudest?" },
-        ms: { prompt: "Pujian guru manakah yang paling membanggakan anda?" },
+        en: { prompt: "What would you most like a friend to say about you?" },
+        ms: { prompt: "Apakah yang paling anda suka dengar daripada seorang rakan?" },
       },
       options: [
         {
@@ -321,8 +318,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: '"Your reasoning is super clear and well structured."' },
-            ms: { label: '"Hujah dan pemikiran anda sangat tersusun dan jelas."' },
+            en: { label: '"You spot what everyone else missed."' },
+            ms: { label: '"Kamu nampak apa yang orang lain terlepas pandang."' },
           },
         },
         {
@@ -331,8 +328,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: '"Your idea is original and easy for everyone to enjoy."' },
-            ms: { label: '"Idea anda asli dan mudah dinikmati semua orang."' },
+            en: { label: '"I never know what you will come up with next."' },
+            ms: { label: '"Saya tak pernah dapat teka idea kamu yang seterusnya."' },
           },
         },
         {
@@ -341,8 +338,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: '"You always notice when someone needs support."' },
-            ms: { label: '"Anda sentiasa peka apabila seseorang perlukan sokongan."' },
+            en: { label: '"You knew I was upset before I said anything."' },
+            ms: { label: '"Kamu tahu saya sedih sebelum saya cakap apa-apa."' },
           },
         },
         {
@@ -351,8 +348,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "EN",
           secondaryTrait: "BU",
           i18n: {
-            en: { label: '"You turned a rough idea into a real finished result."' },
-            ms: { label: '"Anda berjaya menukar idea ringkas menjadi hasil sebenar."' },
+            en: { label: '"If you say it will happen, it happens."' },
+            ms: { label: '"Kalau kamu kata jadi, memang jadi."' },
           },
         },
       ],
@@ -360,12 +357,9 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
     {
       id: "oq-8",
       i18n: {
-        en: {
-          prompt: "If you could improve one thing in Malaysia right now, what would you pick?",
-        },
+        en: { prompt: "Your family is planning a holiday. Which part ends up as yours?" },
         ms: {
-          prompt:
-            "Jika anda boleh menambah baik satu perkara di Malaysia sekarang, apakah pilihan anda?",
+          prompt: "Keluarga anda merancang percutian. Bahagian manakah yang menjadi tugas anda?",
         },
       },
       options: [
@@ -375,8 +369,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "BU",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: "Faster, safer digital apps for schools and families" },
-            ms: { label: "Aplikasi digital yang lebih pantas dan selamat untuk sekolah" },
+            en: { label: "Packing the car so that everything fits" },
+            ms: { label: "Susun barang dalam kereta supaya semuanya muat" },
           },
         },
         {
@@ -385,8 +379,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "SO",
           secondaryTrait: "AN",
           i18n: {
-            en: { label: "Better healthcare access and patient care in communities" },
-            ms: { label: "Akses penjagaan kesihatan yang lebih baik untuk komuniti" },
+            en: { label: "Making sure everyone gets something they enjoy" },
+            ms: { label: "Pastikan setiap orang dapat sesuatu yang mereka suka" },
           },
         },
         {
@@ -395,8 +389,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "AN",
           secondaryTrait: "SO",
           i18n: {
-            en: { label: "Fairer money services and stronger protection from online scams" },
-            ms: { label: "Perkhidmatan kewangan lebih adil dan perlindungan daripada penipuan" },
+            en: { label: "Comparing the options and finding the catch" },
+            ms: { label: "Bandingkan pilihan dan cari kelemahannya" },
           },
         },
         {
@@ -405,8 +399,8 @@ export const ONBOARDING_QUIZ: OnboardingQuizData = {
           primaryTrait: "CR",
           secondaryTrait: "EN",
           i18n: {
-            en: { label: "Cleaner energy and smarter, greener towns to live in" },
-            ms: { label: "Tenaga lebih bersih serta bandar yang lebih pintar dan hijau" },
+            en: { label: "Finding a place none of us has heard of" },
+            ms: { label: "Cari tempat yang tidak pernah kami dengar" },
           },
         },
       ],

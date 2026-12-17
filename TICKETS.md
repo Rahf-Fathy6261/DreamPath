@@ -447,6 +447,22 @@
 
 ---
 
+### T-33: Subtler Personality Quiz and First Simulation Game
+
+- **Concern:** The quiz answers gave the jobs away, and the simulation was another quiz. Rewrite the questions and build one playable game, the nursing night shift.
+- **Files:** `src/content/onboarding-quiz.ts`, `src/content/shifts/night-shift.ts`, `src/content/scenarios/**`, `src/content/i18n/sections/{nightShift,practice}.ts`, `src/features/practice/**`, `src/features/{notifications,progression,resume}/**`, `src/app/globals.css`, `tests/**`, `SPEC.md`, `ARCHITECTURE.md`, `DESIGN.md`, `docs/TESTING-PROTOCOL.md`
+- **Blocked by:** T-32
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] No quiz question or answer names a job, tool or workplace; trait scoring is unchanged.
+  - [x] Night Shift plays through three rounds in `en` and `ms`, on desktop and at 375px, by dragging, tapping or keyboard.
+  - [x] Simulated players show that careful play finishes, skipping checks never scores perfectly, and doing nothing fails.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+  - [ ] A nurse and a Bahasa Malaysia reviewer check the patients and readings.
+  - [ ] 3–5 students from Forms 1–5 play it before the other games are built.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:

@@ -75,6 +75,16 @@ Ask the student to think aloud. Do not explain a screen unless they are stuck.
 - **Bahasa Malaysia:** _"Mainkan satu senario tempat kerja hingga tamat, kemudian tuntut misi harian di Laman Utama."_
 - **Success:** understands why a choice was good or poor; claims +80 XP.
 
+### Task 4b: Night Shift game (3–5 students, Forms 1–5)
+
+Set the career to Healthcare & Nursing first. Do not explain the rules; let the game do it.
+
+- **English:** _"Open Practice, start Night Shift, and play until it ends."_
+- **Bahasa Malaysia:** _"Buka Latihan, mulakan Syif Malam, dan main hingga tamat."_
+- **Success:** checks patients before choosing beds without being told; finishes round 1 within two tries; can say why one patient was more urgent than another.
+- **Write down:** how many tries each round took, the stars, whether they used relaxed mode, and any time they say it is too easy, too hard, confusing or childish.
+- **Ask after:** _"Would you play it again?"_ / _"Adakah anda mahu main lagi?"_
+
 ### Task 5: Ask Dreamy
 
 - **English:** _"Ask Dreamy what your career pays at the start, and how to get there after SPM."_

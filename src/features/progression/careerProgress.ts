@@ -1,5 +1,5 @@
 import { getQuizzesByCareer } from "@/content/quizzes";
-import { getScenariosByCareer } from "@/content/scenarios";
+import { getSimulationsByCareer } from "@/content/scenarios";
 import { getStudiesByCareer } from "@/content/studies";
 
 /** Listed in the order of the core loop: lesson, then quiz, then scenario. */
@@ -51,7 +51,7 @@ export function getCareerProgress(careerId: string, completedIds: string[]): Car
   const kinds = {
     study: summarise(getStudiesByCareer(careerId), completedIds),
     quiz: summarise(getQuizzesByCareer(careerId), completedIds),
-    scenario: summarise(getScenariosByCareer(careerId), completedIds),
+    scenario: summarise(getSimulationsByCareer(careerId), completedIds),
   };
   const nextKind = ACTIVITY_KINDS.find((kind) => kinds[kind].next);
   return {

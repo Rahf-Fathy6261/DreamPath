@@ -973,11 +973,37 @@ html[data-reduce-motion="true"] *::after {
   }
 }
 
+/* ------------------------------------------------------------------ Night shift game */
+.night-sky {
+  background: linear-gradient(
+    to bottom,
+    var(--surface-dim),
+    var(--surface) 45%,
+    var(--surface-bright)
+  );
+}
+
+.night-progress {
+  background: linear-gradient(to right, var(--primary), var(--on-sunshine-container));
+}
+
+/* Moves the trace left by one of its 12 beats, so the loop is seamless */
+.pulse-line {
+  animation: pulseScroll 1s linear infinite;
+}
+
+@keyframes pulseScroll {
+  to {
+    transform: translateX(calc(-100% / 12));
+  }
+}
+
 /* ------------------------------------------------------------------ Dark theme: lavender dusk
    A soft pastel purple, lighter than a usual dark mode. Cards sit lighter than the page. Screen only,
-   so printing is always light. */
+   so printing is always light. The night shift game uses it in both themes. */
 @media screen {
-  html[data-theme="dark"] {
+  html[data-theme="dark"],
+  .night-scope {
     color-scheme: dark;
 
     --surface: #3b3452;

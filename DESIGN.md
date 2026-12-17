@@ -144,7 +144,7 @@ Every pastel accent is paired with a designated deep-toned text color to guarant
 
 ### 3.3 Dark Theme: Lavender Dusk
 
-A soft pastel purple rather than a near-black. Cards sit lighter than the page, accents become light pastels, and the tokens keep their names, so components need no changes. Values live in `src/app/globals.css` under `html[data-theme="dark"]`.
+A soft pastel purple rather than a near-black. Cards sit lighter than the page, accents become light pastels, and the tokens keep their names, so components need no changes. Values live in `src/app/globals.css` under `html[data-theme="dark"]`. The Night Shift game always uses them, in both themes, through the `.night-scope` class.
 
 | Token                               | Dark value            | Role                             |
 | ----------------------------------- | --------------------- | -------------------------------- |

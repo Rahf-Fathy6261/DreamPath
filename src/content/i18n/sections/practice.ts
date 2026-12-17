@@ -64,8 +64,7 @@ export const copy: Record<Locale, PracticeCopy> = {
       scenario: {
         badge: "Workplace · up to 120 XP",
         kicker: "Branching Story",
-        description:
-          "Step into workplace scenarios with mentor guidance and see how your choices shape the outcome.",
+        description: "Handle situations from a real working day and see where your choices lead.",
         count: (completed, total) => `${completed} / ${total} scenarios`,
         progressLabel: "Scenarios completed",
       },
@@ -108,8 +107,7 @@ export const copy: Record<Locale, PracticeCopy> = {
       scenario: {
         badge: "Tempat kerja · hingga 120 XP",
         kicker: "Cerita Bercabang",
-        description:
-          "Masuki situasi tempat kerja dengan bimbingan mentor dan lihat kesan setiap pilihan anda.",
+        description: "Hadapi situasi sebenar hari bekerja dan lihat ke mana pilihan anda membawa.",
         count: (completed, total) => `${completed} / ${total} senario`,
         progressLabel: "Senario yang selesai",
       },

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { CAREERS } from "@/content/careers";
-import { SCENARIOS, getScenarioById, getScenariosByCareer } from "@/content/scenarios";
+import {
+  SCENARIOS,
+  SIMULATIONS,
+  getScenarioById,
+  getSimulationsByCareer,
+} from "@/content/scenarios";
 import { QUIZZES, getQuizzesByCareer } from "@/content/quizzes";
 import { STUDY_LESSONS, getStudiesByCareer } from "@/content/studies";
 import { QuizSchema, ScenarioSchema, StudyLessonSchema } from "@/content/schemas";
@@ -90,11 +95,11 @@ describe("scenario graph & practice registries", () => {
 
     expect(getStudiesByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
     expect(getQuizzesByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
-    expect(getScenariosByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
+    expect(getSimulationsByCareer(careerId).length).toBeGreaterThanOrEqual(minimum);
   });
 
   it("has no practice content for unlisted careers and no reused activity ids", () => {
-    const content = [...STUDY_LESSONS, ...QUIZZES, ...SCENARIOS];
+    const content = [...STUDY_LESSONS, ...QUIZZES, ...SIMULATIONS];
     const careerIds = new Set(CAREERS.map((c) => c.id));
 
     expect(content.filter((item) => !careerIds.has(item.careerId)).map((i) => i.id)).toEqual([]);
