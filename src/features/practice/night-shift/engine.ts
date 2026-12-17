@@ -3,7 +3,6 @@ import type { CaseTier, ShiftCase, Vitals } from "@/content/shifts/night-shift";
 export const BED_COUNT = 4;
 /** The last bed has its own door, so infections stay inside. */
 export const SIDE_ROOM = BED_COUNT - 1;
-export const ROUND_COUNT = 3;
 
 const CHECK_SECONDS = 3;
 const AMBULANCE_WARNING_SECONDS = 20;
@@ -90,7 +89,7 @@ export interface Patient {
 /** "bedWasted" is a minor problem treated in a bed that a sicker patient could have used. */
 export type Outcome = "treated" | "clinic" | "bedWasted" | "left" | "transferred";
 
-const MISTAKES: Record<Outcome, number> = {
+export const MISTAKES: Record<Outcome, number> = {
   treated: 0,
   clinic: 0,
   bedWasted: 1,
@@ -118,6 +117,37 @@ export interface RoundState {
 
 export type Held = { kind: "patient"; key: number } | { kind: "nurse"; id: 0 | 1 };
 export type Target = Held | { kind: "bed"; bed: number } | { kind: "clinic" } | { kind: "waiting" };
+
+function emptyRound(round: number): RoundState {
+  return {
+    round,
+    time: 0,
+    status: "playing",
+    arrivals: [],
+    patients: [],
+    nurses: [null, null],
+    results: [],
+    mistakes: 0,
+    transfers: 0,
+    event: null,
+  };
+}
+
+function newPatient(shiftCase: ShiftCase, key: number, time: number): Patient {
+  return {
+    key,
+    case: shiftCase,
+    bed: null,
+    health: TIERS[shiftCase.tier].health,
+    patience: MINOR_PATIENCE_SECONDS,
+    checking: 0,
+    treated: 0,
+    // The ambulance crew has already taken readings.
+    reading: shiftCase.ambulance ? { vitals: shiftCase.vitals, at: time } : null,
+    exposing: 0,
+    returned: false,
+  };
+}
 
 /** Sets up a round, avoiding patients the student has already met in this shift. */
 export function createRound(
@@ -149,27 +179,26 @@ export function createRound(
     if (slots[i] === "ambulance" || slots[i + 1] === "ambulance" || random() < 0.5) continue;
     [slots[i], slots[i + 1]] = [slots[i + 1], slots[i]];
   }
-  const state: RoundState = {
-    round,
-    time: 0,
-    status: "playing",
-    arrivals: ROUNDS[round].arrivals.map(([at], i) => ({
-      at,
-      case: pick(slots[i]),
-      warned: false,
-    })),
-    patients: [],
-    nurses: [null, null],
-    results: [],
-    mistakes: 0,
-    transfers: 0,
-    event: null,
-  };
-  return step(state, 0);
+  const arrivals = ROUNDS[round].arrivals.map(([at], i) => ({
+    at,
+    case: pick(slots[i]),
+    warned: false,
+  }));
+  return step({ ...emptyRound(round), arrivals }, 0);
 }
 
 export function patientTotal(state: RoundState): number {
   return ROUNDS[state.round].arrivals.length;
+}
+
+/** 0 to 1. */
+export function shareDone(state: RoundState): number {
+  return Math.min(1, state.results.length / patientTotal(state));
+}
+
+/** A quiet ward with these patients already waiting, for Dreamy's lesson. */
+export function createPractice(cases: ShiftCase[]): RoundState {
+  return { ...emptyRound(0), patients: cases.map((c, key) => newPatient(c, key, 0)) };
 }
 
 export function nursesWith(state: RoundState, key: number): number {
@@ -351,19 +380,7 @@ export function step(state: RoundState, seconds: number): RoundState {
   for (const arrival of state.arrivals) {
     if (arrival.at <= time) {
       const key = patientTotal(state) - state.arrivals.length + state.arrivals.indexOf(arrival);
-      const patient: Patient = {
-        key,
-        case: arrival.case,
-        bed: null,
-        health: TIERS[arrival.case.tier].health,
-        patience: MINOR_PATIENCE_SECONDS,
-        checking: 0,
-        treated: 0,
-        // The ambulance crew has already taken readings.
-        reading: arrival.case.ambulance ? { vitals: arrival.case.vitals, at: time } : null,
-        exposing: 0,
-        returned: false,
-      };
+      const patient = newPatient(arrival.case, key, time);
       next = withEvent({ ...next, patients: [...next.patients, patient] }, "arrived", arrival.case);
     } else if (
       arrival.case.ambulance &&
@@ -426,10 +443,4 @@ export function step(state: RoundState, seconds: number): RoundState {
     else if (p.case.tier === "minor" && p.patience <= 0) next = finish(next, p, "left");
   }
   return settle(next);
-}
-
-/** Stars for the whole shift. A failed attempt at a round keeps its mistakes. */
-export function shiftStars(mistakes: number): 1 | 2 | 3 {
-  if (mistakes <= 1) return 3;
-  return mistakes <= 4 ? 2 : 1;
 }

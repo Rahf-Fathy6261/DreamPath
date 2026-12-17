@@ -459,7 +459,23 @@
   - [x] Simulated players show that careful play finishes, skipping checks never scores perfectly, and doing nothing fails.
   - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
   - [ ] A nurse and a Bahasa Malaysia reviewer check the patients and readings.
-  - [ ] 3–5 students from Forms 1–5 play it before the other games are built.
+  - [x] Superseded by T-34: the owner asked for all ten games without waiting for student feedback.
+
+---
+
+### T-34: A Simulation Game for Every Career
+
+- **Concern:** Nine careers still opened with a text simulation, and Night Shift used too much text and did not explain itself. Build four shared game engines covering all ten careers, with drawings and a lesson from Dreamy.
+- **Files:** `src/features/practice/**`, `src/content/{games,shifts,scenarios}/**`, `src/content/i18n/sections/{games,nightShift,siteGame,inspectGames,networkGames,investigateGames}.ts`, `src/components/dreamy/DreamyMascot.tsx`, `src/features/auth/resetLocalData.ts`, `src/app/globals.css`, `supabase/seed.ts`, `docs/usability-testing/**`, `tests/**`, `SPEC.md`, `ARCHITECTURE.md`, `DESIGN.md`
+- **Blocked by:** T-33
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Every career opens with a visual, interactive game of three rounds, in `en` and `ms`.
+  - [x] Dreamy teaches each game on first play. The lesson can be skipped and replayed.
+  - [x] Simulated players show that careful play wins and careless play loses.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+  - [ ] Field experts and a Bahasa Malaysia reviewer check the content.
+  - [ ] Released only after the last usability testing session.
 
 ---
 

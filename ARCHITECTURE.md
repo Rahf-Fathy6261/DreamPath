@@ -45,6 +45,7 @@ src/
 │   ├── onboarding-quiz.ts        # 8-question quiz, trait/subject weights matrix, EN/BM match templates
 │   ├── scenarios/                # One file per career (<careerId>.ts) + index registry
 │   ├── shifts/                   # Patients for the Night Shift game
+│   ├── games/                    # Themes and XP for the other simulation games
 │   ├── quizzes/                  # One file per career (<careerId>.ts) + index registry
 │   ├── studies/                  # One file per career (<careerId>.ts) + index registry
 │   └── schemas.ts                # Zod schemas validating all content at test/build time
@@ -55,7 +56,12 @@ src/
 │   ├── dreamy/                   # AskDreamyOverlay, DreamyMascot (Three.js), intent matcher, cards
 │   ├── leaderboard/              # Public leaderboard query, podium, filterable table
 │   ├── onboarding/               # 6-step onboarding views (Entry, AcademicProfile, Invite, Quiz, Results, Confirm)
-│   ├── practice/                 # StudyReader, QuizPlayer, ScenarioPlayer (graph walker), night-shift/ (game)
+│   ├── practice/                 # StudyReader, QuizPlayer, ScenarioPlayer (graph walker) and the games:
+│   │   ├── games/                # Shared frame: GameFrame, Coach (Dreamy's lesson), drag and tap, SimulationGame
+│   │   ├── night-shift/, site/   # Control room games
+│   │   ├── inspect/              # Inspector games
+│   │   ├── network/              # Map games
+│   │   └── investigate/          # Detective games
 │   ├── profile/                  # Student profile stats, skills breakdown, opt-in, retake-quiz & switch-career
 │   ├── progression/              # Pure XP, level, star, and salary math + Zustand store + Supabase sync
 │   └── settings/                 # Language switch, audio/motion prefs, DeleteAccountModal
@@ -77,6 +83,7 @@ tests/                            # Unit & content-integrity tests (Vitest)
 ├── career-matching.test.ts       # Deterministic top-3 ranking, tie-breaking, bilingual reasons
 ├── progression.test.ts           # XP, level, stars, salary formula tests
 ├── scenario-graph.test.ts        # Reachability, valid nextNodeId, terminal node checks
+├── *-game.test.ts, night-shift.test.ts # Game rules, with simulated players for difficulty
 └── content-schema.test.ts        # Validates every career/scenario/quiz/lesson with Zod & EN/BM parity
 ```
 

@@ -56,7 +56,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/modes`                   | **Done**    | Practice hub with level progress and real activity counts for the active career, in `en`/`ms`.                                                                                                         |
 | `/modes/study`             | **Done**    | Lesson reader with key terms, read-aloud and a one-time XP reward.                                                                                                                                     |
 | `/modes/quiz`              | **Done**    | 5-question player with instant feedback, stars and XP.                                                                                                                                                 |
-| `/simulation`              | **Done**    | Nursing opens with **Night Shift**, a playable ward game (Section 6.4). Other careers use the multi-node scenario player; choice XP is shown after choosing.                                           |
+| `/simulation`              | **Done**    | Every career opens with a playable game (Section 6.4). The multi-node text scenarios stay available beside it; choice XP is shown after choosing.                                                      |
 | `/leaderboard`             | **Done**    | Labelled dummy players, plus opted-in accounts from Supabase; career filter; `en`/`ms`.                                                                                                                |
 | `/profile`                 | **Done**    | Level, salary, skills, activity count, leaderboard opt-in, retake quiz, switch career, Resume Builder link.                                                                                            |
 | `/settings`                | **Done**    | Language, read-aloud, sound effects, reduce motion, sign out and delete (Section 9).                                                                                                                   |
@@ -86,7 +86,7 @@ Every XP gain routes through pure domain functions. Activity completions are **i
 - **Quiz (5 questions):** `Quiz XP = 20 + (correctCount × 8)` → range `20 XP` (0/5) to `60 XP` (5/5).
   - **Star Rating:** `3★` if `>= 80%` (4–5/5), `2★` if `60%–79%` (3/5), `1★` if `< 60%` (0–2/5).
 - **Simulation Scenario:** Sum of unique visited choice `xp` + terminal node `xp` (max ~`120 XP` per scenario).
-- **Simulation Game (Night Shift):** `+115 XP` once, on finishing all three rounds, whatever the stars (problem-solving `45`, communication `35`). A failed round pays nothing and can be retried at once.
+- **Simulation Game:** `+115 XP` once per game, on finishing all three rounds, whatever the stars (problem-solving `45` and one skill of the career `35`). A failed round pays nothing and can be retried at once.
 - **Daily Quest:** `+80 XP` once per quest ID. It unlocks after the student completes any lesson, quiz or scenario in the active career (current quest ID `quest-btn-1`; it does not reset each day).
 - **Level Formula:** `Level = Math.max(1, Math.floor(totalXp / 300) + 1)` (next level every `300 XP`).
 
@@ -148,15 +148,24 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
 
 ### 6.4 Simulation Games
 
-- **Status:** Night Shift (Healthcare & Nursing) is built. The games for the other nine careers wait for feedback from 3–5 students.
-- **Goal:** the player has 4 beds (one is a side room) and 2 nurses. Patients say how they feel; only a check shows their real readings. Sick patients need a bed and a nurse, minor ones go to the morning clinic.
-- **Rounds:** 1 teaches checking, 2 adds infections that need the side room, 3 adds ambulances that need both nurses. Patients are drawn at random from 32, so replays differ.
-- **Failing:** two patients sent to intensive care ends the round, with an explanation and an instant retry. Nobody dies.
-- **Mistakes:** intensive care `2`; walked out, wrongly sent to the clinic, infection spread, or a bed used for a minor problem `1`. A failed attempt counts as `2`. Stars: `3★` for 0–1, `2★` for 2–4, otherwise `1★`. Stars are shown, not saved.
-- **Relaxed mode:** time stops while a nurse is free.
-- **Reflection:** the game ends by asking if the student would enjoy this work. The answer is not saved.
+- **Status:** all ten careers open with a playable game. The text scenarios stay available beside it. The games are built on a branch and go live only after the usability testing sessions end, because the live site must not change during testing.
+- **Games:** four engines, each reused with different rules, pictures and words.
+
+| Engine       | What makes it hard                                                                 | Careers and games                                                                  |
+| ------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Control room | Too few staff, and problems get worse while waiting                                | Nursing: Night Shift. Construction: Tower Rush                                     |
+| Inspector    | Rules keep being added. Too strict blocks honest people, too loose lets threats in | Cybersecurity: Gatekeeper. Islamic Fintech: Clean Money                            |
+| Network      | Demand grows faster than the budget                                                | Cloud: Stay Online. Logistics: Full Shelves. Green Energy: Lights On               |
+| Investigator | Only a few tests, and some clues mislead                                           | Semiconductor: Chip Detective. Data Analytics: Find the Drop. AI: Fool the Machine |
+
+- **Rounds:** three in every game. Round 1 teaches, round 2 adds a rule, round 3 forces a trade-off. Content is drawn at random, so replays differ.
+- **First play:** Dreamy teaches one step at a time on a small practice version, with everything else dimmed and the clock stopped. It can be skipped, and "Show me how" replays it. Which lessons were seen is kept on the device only.
+- **Failing:** a round can be lost, with an explanation and an instant retry. A failed attempt counts as `2` mistakes. In Night Shift nobody dies.
+- **Stars:** `3★` for 0–1 mistakes, `2★` for 2–4, otherwise `1★`. Stars are shown, not saved.
+- **Relaxed mode:** in games with a clock, time stops while the player decides. The Inspector and Investigator games have no clock.
+- **Reflection:** each game ends by asking if the student would enjoy this work. The answer is not saved.
 - **Access:** everything that can be dragged can also be tapped or used from a keyboard. Tabbing away pauses the game.
-- **Content review:** the patients and medical facts are AI-drafted and simplified. A nurse and a Bahasa Malaysia reviewer must check them before content freeze.
+- **Content review:** all facts are AI-drafted and simplified. Someone who knows each field (nursing, Islamic finance, cybersecurity and energy first) and a Bahasa Malaysia reviewer must check them before content freeze.
 
 ---
 
@@ -169,6 +178,7 @@ All content lives in typed data modules (`src/content/`), never hardcoded in pag
 - **`DreamyCareerEntry`** (`src/content/dreamy-kb.ts`, built from the catalog):
   `careerId`, `salaryRange`, `estimatedBadge: "Estimated (MY)"`, `keywords` (EN/BM question triggers), `i18n: Record<'en'|'ms', { title, subtitle, summary, matchReason, salarySource }>`, `routes` (university routes with SPM requirements, Pre-U, and degree in both languages).
 - **`ShiftCase`** (`src/content/shifts/night-shift.ts`): `id`, `tier: 'danger'|'urgent'|'minor'`, `contagious?`, `ambulance?`, `vitals`, `i18n: Record<'en'|'ms', { name, words, sign, truth }>`.
+- **Game content** (`src/content/games/`): `activities.ts` (id, career, title, XP and skills of each game) and one theme file per engine. Types come from the engines in `src/features/practice/`, and each engine's test file checks its themes.
 - **`Scenario`** (`src/content/scenarios/<careerId>.ts`):
   `id`, `careerId`, `startNodeId`, `i18n: Record<'en'|'ms', { title, categoryBadge, description }>`, `nodes: ScenarioNode[]`.
   Each `ScenarioNode` has `nodeId`, `type: 'decision'|'mentor'|'terminal'`, `i18n: Record<'en'|'ms', { prompt, npcName?, npcRole?, npcDialogue? }>`, `choices?: { choiceId, nextNodeId, isCorrect, skillImpacts: { skillId, xp, competencyDelta }[], i18n: Record<'en'|'ms', { label, explanation }> }[]`, `terminalOutcome?: { stars: 1|2|3, xpReward, i18n: Record<'en'|'ms', { title, summary }> }`.
