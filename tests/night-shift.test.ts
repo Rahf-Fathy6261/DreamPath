@@ -1,20 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { SHIFT_CASES } from "@/content/shifts/night-shift";
 import {
-  ROUND_COUNT,
   SIDE_ROOM,
   canDrop,
   createRound,
   drop,
   nursesWith,
   readVitals,
-  shiftStars,
   step,
   type Held,
   type Patient,
   type RoundState,
   type Target,
 } from "@/features/practice/night-shift/engine";
+import { ROUND_COUNT, gameStars } from "@/features/practice/games/types";
+import { PATIENT_LOOKS } from "@/content/shifts/patient-looks";
 
 /** Repeatable random numbers, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -186,7 +186,7 @@ describe("night shift rules", () => {
   });
 
   it("gives fewer stars for more mistakes", () => {
-    expect([0, 1, 2, 4, 5].map(shiftStars)).toEqual([3, 3, 2, 2, 1]);
+    expect([0, 1, 2, 4, 5].map(gameStars)).toEqual([3, 3, 2, 2, 1]);
   });
 });
 
@@ -234,6 +234,10 @@ describe("night shift patients", () => {
       const sick = abnormal({ bed: null, reading: { vitals: c.vitals, at: 0 } } as Patient) > 0;
       expect(sick, c.id).toBe(c.tier !== "minor");
     }
+  });
+
+  it("has a drawing for every patient", () => {
+    for (const c of SHIFT_CASES) expect(PATIENT_LOOKS[c.id], c.id).toBeDefined();
   });
 
   it("never repeats a patient within a round", () => {

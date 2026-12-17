@@ -17,7 +17,7 @@ import {
   createInitialScenarioSession,
   getScenarioNode,
 } from "@/features/practice/logic";
-import { NightShiftGame } from "@/features/practice/night-shift/NightShiftGame";
+import { SimulationGame } from "@/features/practice/games/SimulationGame";
 import { playSuccessSound } from "@/features/practice/playSuccessSound";
 import { useActivityPlayer } from "@/features/practice/useActivityPlayer";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
@@ -285,7 +285,7 @@ export function ScenarioPlayer() {
           backHref={localHref("/modes")}
         />
       ) : (
-        <NightShiftGame locale={locale} localHref={localHref} />
+        <SimulationGame key={activity.id} id={activity.id} locale={locale} localHref={localHref} />
       )}
     </div>
   );

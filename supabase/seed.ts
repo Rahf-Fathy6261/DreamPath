@@ -175,6 +175,24 @@ const SEED_USERS: SeedUser[] = [
   },
 ];
 
+/** P01 to P22: one blank account for each student in the usability test. */
+const PARTICIPANTS: SeedUser[] = Array.from({ length: 22 }, (_, index) => {
+  const id = `P${String(index + 1).padStart(2, "0")}`;
+  return {
+    email: `${id.toLowerCase()}@dreampath.example`,
+    password: DEMO_PASSWORD,
+    username: id,
+    avatarChar: "P",
+    educationLevel: "Form 2",
+    favouriteSubjects: ["Mathematics", "Computing & Tech"],
+    activeCareerId: "software-cloud-engineer",
+    totalXp: 0,
+    simulatedSalary: 1260,
+    leaderboardOptIn: false,
+    isDemoSeed: false,
+  };
+});
+
 const SKILL_IDS = [
   "html-css",
   "javascript",
@@ -184,6 +202,10 @@ const SKILL_IDS = [
 ] as const;
 
 async function main() {
+  // `npm run seed -- participants` only adds missing accounts. Saved test results are never reset.
+  const onlyParticipants = process.argv.includes("participants");
+  const users = onlyParticipants ? PARTICIPANTS : SEED_USERS;
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -212,7 +234,7 @@ async function main() {
       .map((u) => [u.email!.toLowerCase(), u.id])
   );
 
-  for (const seed of SEED_USERS) {
+  for (const seed of users) {
     let userId = existingByEmail.get(seed.email.toLowerCase());
 
     if (!userId) {
@@ -240,7 +262,7 @@ async function main() {
         locale: "en",
         is_demo_seed: seed.isDemoSeed,
       },
-      { onConflict: "id" }
+      { onConflict: "id", ignoreDuplicates: onlyParticipants }
     );
     if (profileError) throw profileError;
 
@@ -257,7 +279,7 @@ async function main() {
         completed_activity_ids: [],
         updated_at: new Date().toISOString(),
       },
-      { onConflict: "id" }
+      { onConflict: "id", ignoreDuplicates: onlyParticipants }
     );
     if (progressError) throw progressError;
 
@@ -269,11 +291,11 @@ async function main() {
     }));
     const { error: skillsError } = await admin
       .from("user_skills")
-      .upsert(skillRows, { onConflict: "id,skill_id" });
+      .upsert(skillRows, { onConflict: "id,skill_id", ignoreDuplicates: onlyParticipants });
     if (skillsError) throw skillsError;
   }
 
-  console.log(`Seeded ${SEED_USERS.length} dummy/demo accounts idempotently.`);
+  console.log(`Seeded ${users.length} dummy/demo accounts idempotently.`);
 }
 
 main().catch((err) => {
