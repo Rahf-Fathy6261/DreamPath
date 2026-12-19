@@ -11,11 +11,13 @@ import { ROUND_COUNT, type BoardProps } from "@/features/practice/games/types";
 import { DragLabel, usePickAndPlace } from "@/features/practice/games/usePickAndPlace";
 import {
   BED_COUNT,
+  READINGS,
   SIDE_ROOM,
   canDrop,
   checkProgress,
   drop,
   isCritical,
+  judge,
   nursesWith,
   readVitals,
   shareDone,
@@ -25,7 +27,7 @@ import {
   type RoundState,
   type Target,
 } from "@/features/practice/night-shift/engine";
-import { Gauges, READINGS } from "@/features/practice/night-shift/Gauges";
+import { Gauges } from "@/features/practice/night-shift/Gauges";
 import { PulseTrace } from "@/features/practice/night-shift/PulseTrace";
 import { Bed, WardWall } from "@/features/practice/night-shift/WardScene";
 import { cn } from "@/lib/utils";
@@ -54,7 +56,10 @@ function Meter({ value }: { value: number }) {
 }
 
 const describe = (vitals: Vitals, locale: Locale) =>
-  READINGS.map((name) => `${copy[locale].vitals[name]} ${vitals[name]}`).join(", ");
+  READINGS.map((name) => {
+    const level = copy[locale].levels[name][judge(name, vitals[name])];
+    return `${copy[locale].vitals[name]} ${vitals[name]} (${level})`;
+  }).join(", ");
 
 export function WardBoard({ game, locale, stopped, change, onWait }: BoardProps<RoundState>) {
   const text = copy[locale];
@@ -128,7 +133,9 @@ export function WardBoard({ game, locale, stopped, change, onWait }: BoardProps<
               <Meter value={checkProgress(patient)} />
             </span>
           ) : (
-            patient.reading && <Gauges vitals={patient.reading.vitals} className="animate-pop" />
+            patient.reading && (
+              <Gauges vitals={patient.reading.vitals} locale={locale} className="animate-pop" />
+            )
           )}
         </span>
         {(isCritical(patient) || leaving) && !checking && (
@@ -184,22 +191,22 @@ export function WardBoard({ game, locale, stopped, change, onWait }: BoardProps<
           cn(frame, "touch-none bg-scene-wall", alarm && "bg-error-container")
         )}
       >
-        <span className="flex items-start justify-between gap-2">
-          <span className="min-w-0">
+        <span className="flex items-start justify-between gap-2 max-sm:flex-col max-sm:gap-1">
+          <span className="max-w-full min-w-0">
             <span className="block truncate text-xs font-bold sm:text-sm">
               {nameOf(patient.key)}
             </span>
             <PulseTrace
               rate={vitals.heart}
               className={cn(
-                "mt-1 h-7 w-16 rounded-md bg-scene-night px-1 sm:h-9 sm:w-24",
+                "mt-1 hidden h-9 w-24 rounded-md bg-scene-night px-1 sm:block",
                 alarm ? "text-scene-bad" : "text-scene-good"
               )}
             />
           </span>
-          <Gauges vitals={vitals} className="gap-1.5 sm:gap-2" />
+          <Gauges vitals={vitals} locale={locale} className="shrink-0" />
         </span>
-        <span className="relative mt-auto block h-18 w-full sm:h-28">
+        <span className="relative mt-auto block h-16 w-full sm:h-28">
           <Bed
             patient={person}
             mood={patient.health > 85 ? "fine" : alarm ? "weak" : undefined}

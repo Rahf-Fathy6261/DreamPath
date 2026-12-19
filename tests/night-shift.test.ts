@@ -5,6 +5,7 @@ import {
   canDrop,
   createRound,
   drop,
+  judge,
   nursesWith,
   readVitals,
   step,
@@ -220,6 +221,12 @@ describe("night shift difficulty", () => {
 });
 
 describe("night shift patients", () => {
+  it("calls a reading low, ok or high", () => {
+    expect([59, 60, 100, 101].map((v) => judge("heart", v))).toEqual(["low", "ok", "ok", "high"]);
+    expect(judge("oxygen", 94)).toBe("low");
+    expect(judge("temperature", 37.6)).toBe("high");
+  });
+
   it("has every text in both languages and no repeated ids", () => {
     expect(new Set(SHIFT_CASES.map((c) => c.id)).size).toBe(SHIFT_CASES.length);
     for (const c of SHIFT_CASES) {
