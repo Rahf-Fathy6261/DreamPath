@@ -472,10 +472,25 @@
 - **Acceptance criteria:**
   - [x] Every career opens with a visual, interactive game of three rounds, in `en` and `ms`.
   - [x] Dreamy teaches each game on first play. The lesson can be skipped and replayed.
+  - [x] Night Shift shows each reading as a word (for example Fast or Low), instead of an unlabelled gauge.
   - [x] Simulated players show that careful play wins and careless play loses.
   - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
   - [ ] Field experts and a Bahasa Malaysia reviewer check the content.
   - [ ] Released only after the last usability testing session.
+
+---
+
+### T-35: Admin Page for Resetting Test Accounts
+
+- **Concern:** Resetting P01 to P22 needed database access, and a browser holding the old progress could upload it again.
+- **Files:** `src/app/admin/page.tsx`, `src/app/api/admin/participants/route.ts`, `src/features/admin/**`, `src/components/layout/AppShell.tsx`, `tests/admin.test.ts`, `docs/DEPLOYMENT.md`, `SPEC.md`, `ARCHITECTURE.md`
+- **Blocked by:** T-34
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] A wrong, missing or short admin password changes nothing.
+  - [x] Only P01 to P22 can be reset, after a confirmation that shows the XP to be lost.
+  - [x] A reset account cannot get its old progress back from a browser.
+  - [ ] `ADMIN_PASSWORD` is set in Vercel and one reset is tried on the live site.
 
 ---
 

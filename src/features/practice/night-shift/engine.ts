@@ -12,6 +12,20 @@ const SPREAD_SECONDS = 4;
 const MAX_TRANSFERS = 2;
 const NORMAL: Vitals = { heart: 78, oxygen: 98, breathing: 16, temperature: 36.8 };
 
+const HEALTHY = {
+  heart: [60, 100],
+  oxygen: [95, 100],
+  breathing: [12, 20],
+  temperature: [36, 37.5],
+} as const;
+
+export const READINGS = Object.keys(HEALTHY) as (keyof Vitals)[];
+
+export function judge(name: keyof Vitals, value: number): "low" | "ok" | "high" {
+  const [from, to] = HEALTHY[name];
+  return value < from ? "low" : value > to ? "high" : "ok";
+}
+
 /** Starting health out of 100, health lost per second while waiting, and seconds of treatment. */
 const TIERS: Record<CaseTier, { health: number; decline: number; treat: number; swing: number }> = {
   danger: { health: 62, decline: 1.3, treat: 18, swing: 1 },

@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.reduceMotion = String(reduceMotion);
   }, [locale, reduceMotion]);
 
-  const bare = isOnboarding || isLandingHome;
+  const bare = isOnboarding || isLandingHome || pathname === "/admin";
 
   // One tree in every case, with <main> in the same place, so moving between the landing page,
   // onboarding and the app never remounts the screens Next.js keeps alive.

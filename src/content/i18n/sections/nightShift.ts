@@ -1,9 +1,12 @@
 import type { Locale } from "@/content/schemas";
+import type { Vitals } from "@/content/shifts/night-shift";
 import type { GameCopy } from "@/features/practice/games/types";
 import type { EventKind, Outcome } from "@/features/practice/night-shift/engine";
 
 interface NightShiftCopy extends GameCopy {
-  vitals: { heart: string; oxygen: string; breathing: string; temperature: string };
+  vitals: Record<keyof Vitals, string>;
+  /** Each result in one short word. */
+  levels: Record<keyof Vitals, Record<"low" | "ok" | "high", string>>;
   waiting: string;
   beds: string;
   bed: (n: number) => string;
@@ -65,7 +68,18 @@ export const copy: Record<Locale, NightShiftCopy> = {
         3: "Excellent. You read the patients, not the noise.",
       },
     },
-    vitals: { heart: "Heart", oxygen: "Oxygen", breathing: "Breaths", temperature: "Temp" },
+    vitals: {
+      heart: "Heart",
+      oxygen: "Oxygen",
+      breathing: "Breathing",
+      temperature: "Temperature",
+    },
+    levels: {
+      heart: { low: "Slow", ok: "OK", high: "Fast" },
+      oxygen: { low: "Low", ok: "OK", high: "High" },
+      breathing: { low: "Slow", ok: "OK", high: "Fast" },
+      temperature: { low: "Cold", ok: "OK", high: "Hot" },
+    },
     waiting: "Waiting area",
     beds: "Beds",
     bed: (n) => `Bed ${n}`,
@@ -146,7 +160,13 @@ export const copy: Record<Locale, NightShiftCopy> = {
         3: "Cemerlang. Anda membaca keadaan pesakit, bukan bunyi bisingnya.",
       },
     },
-    vitals: { heart: "Nadi", oxygen: "Oksigen", breathing: "Nafas", temperature: "Suhu" },
+    vitals: { heart: "Jantung", oxygen: "Oksigen", breathing: "Nafas", temperature: "Suhu" },
+    levels: {
+      heart: { low: "Lemah", ok: "OK", high: "Laju" },
+      oxygen: { low: "Turun", ok: "OK", high: "Tinggi" },
+      breathing: { low: "Lemah", ok: "OK", high: "Laju" },
+      temperature: { low: "Sejuk", ok: "OK", high: "Panas" },
+    },
     waiting: "Ruang menunggu",
     beds: "Katil",
     bed: (n) => `Katil ${n}`,

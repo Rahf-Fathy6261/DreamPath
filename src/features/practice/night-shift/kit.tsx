@@ -48,15 +48,15 @@ const steps: CoachStep<RoundState>[] = [
   },
   {
     say: {
-      en: "Heart, oxygen, breaths, temperature. Green is normal. His heart is too fast and his oxygen is too low!",
-      ms: "Nadi, oksigen, nafas, suhu. Hijau bermaksud normal. Nadinya terlalu laju dan oksigennya terlalu rendah!",
+      en: "These are his heart, oxygen (O₂), breathing and temperature. Red means something is wrong.",
+      ms: "Ini jantung, oksigen (O₂), nafas dan suhunya. Merah bermaksud ada masalah.",
     },
     focus: [`gauges-${RAJU}`, `patient-${RAJU}`],
   },
   {
     say: {
-      en: "He is very sick. Drag him to a bed.",
-      ms: "Dia sakit teruk. Seret dia ke katil.",
+      en: "His heart is racing and he has too little oxygen. He needs help now! Drag him to a bed.",
+      ms: "Jantungnya laju dan oksigennya turun. Dia perlukan bantuan segera! Seret dia ke katil.",
     },
     focus: ["bed-0", "bed-1", "bed-2", `patient-${RAJU}`],
     hand: [`patient-${RAJU}`, "bed-0"],
@@ -97,8 +97,8 @@ const steps: CoachStep<RoundState>[] = [
   },
   {
     say: {
-      en: "Everything is green, so he can wait until morning. Drag him to the clinic.",
-      ms: "Semuanya hijau, jadi dia boleh menunggu sehingga pagi. Seret dia ke klinik.",
+      en: "Everything is OK, so he can wait until morning. Drag him to the clinic.",
+      ms: "Semuanya OK, jadi dia boleh menunggu sehingga pagi. Seret dia ke klinik.",
     },
     focus: ["clinic", `patient-${ZUL}`],
     hand: [`patient-${ZUL}`, "clinic"],
