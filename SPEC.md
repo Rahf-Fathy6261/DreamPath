@@ -70,6 +70,8 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/onboarding/results`      | **Done**    | Step 5: top 3 matches. Sends the student to the quiz if there are fewer than 8 answers.                                                                                                                |
 | `/onboarding/confirm`      | **Done**    | Step 6: confirm the career and open `/`.                                                                                                                                                               |
 | `/api/account/delete`      | **Done**    | Verifies the password and deletes the account. Not yet tested against a live Supabase project.                                                                                                         |
+| `/admin`                   | **Done**    | Research team only. One password opens a list of the test accounts P01 to P22 and resets one at a time. English only, not linked from the app, hidden from search engines.                             |
+| `/api/admin/participants`  | **Done**    | Checks `ADMIN_PASSWORD`, then lists P01 to P22 or replaces one with a blank account. Refuses every other account.                                                                                      |
 | `/parent`, `/achievements` | **Removed** | Delete routes and remove all parent-lock, screen-time, mock-interview, and achievement dead code.                                                                                                      |
 
 _(`docs/CURRENT-STATE.md` records the original audit, when no route was Done.)_

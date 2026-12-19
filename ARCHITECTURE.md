@@ -17,7 +17,9 @@ src/
 │   │   ├── results/page.tsx      # Step 5 Top 3 Career Matches
 │   │   └── confirm/page.tsx      # Step 6 Confirmation -> locks activeCareerId
 │   ├── api/
-│   │   └── account/delete/route.ts  # Server-only cascading delete (uses service-role key)
+│   │   ├── account/delete/route.ts  # Server-only cascading delete (uses service-role key)
+│   │   └── admin/participants/route.ts  # Lists and resets P01-P22 (ADMIN_PASSWORD + service-role key)
+│   ├── admin/page.tsx            # Research team page for resetting test accounts
 │   ├── ask-dreamy/page.tsx
 │   ├── leaderboard/page.tsx
 │   ├── modes/
@@ -51,6 +53,7 @@ src/
 │   └── schemas.ts                # Zod schemas validating all content at test/build time
 │
 ├── features/                     # Self-contained domain slices
+│   ├── admin/                    # Reset page for the usability test accounts
 │   ├── auth/                     # Auth forms, consent checkbox, session hooks, Demo Student entry
 │   ├── careers/                  # Career explorer cards, roadmap renderer, SPM/uni pathway view
 │   ├── dreamy/                   # AskDreamyOverlay, DreamyMascot (Three.js), intent matcher, cards
