@@ -253,7 +253,7 @@ space-2xl:  3.0rem  (48px)  •  Hero section vertical breathing room
   3. `Practice` (`/modes`)
   4. `Leaderboard` (`/leaderboard`)
   5. `Profile` (`/profile`)
-     _(Note: "Ask Dreamy" is a global floating 3D mascot, and "Resume Builder" is accessed exclusively via the Profile button)._
+     _(Note: "Ask Dreamy" is a global floating 3D mascot)._
 - **Active Navigation Item:** `bg-[#D1E4FC]` (`bg-primary-fixed`), `text-[#091D2E] font-bold`, `rounded-xl`, `shadow-xs`.
 - **Inactive Navigation Item:** `text-[#43474C] hover:bg-[#EAE8E1] hover:text-[#1B1C18]`, `rounded-xl`.
 

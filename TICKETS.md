@@ -508,6 +508,19 @@
 
 ---
 
+### T-37: Remove the Resume Builder
+
+- **Concern:** T09 and T10 used the resume builder and had two of the three lowest success rates (79% and 80%). The PDF could not be saved on iPad. With the lecturer's agreement on 23 December, it is removed rather than rebuilt.
+- **Files:** `src/app/resume-builder/**`, `src/features/resume/**`, `src/content/resume-personas.ts`, `src/content/i18n/sections/{resume,profile}.ts`, `src/features/profile/ProfileView.tsx`, `src/app/globals.css`, `tests/resume.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
+- **Blocked by:** T-36
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Profile has no "Build My Resume" button and `/resume-builder` no longer exists.
+  - [x] No resume code, copy, styles or made-up personas remain.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:

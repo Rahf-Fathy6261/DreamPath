@@ -4,7 +4,6 @@ interface ProfileCopy {
   targetCareer: (career: string) => string;
   retakeQuiz: string;
   switchCareer: string;
-  resumeBuilder: string;
   settings: string;
   totalXp: string;
   xpProgressLabel: string;
@@ -27,7 +26,6 @@ export const copy: Record<Locale, ProfileCopy> = {
     targetCareer: (career) => `Target career: ${career}`,
     retakeQuiz: "Retake Personality Quiz",
     switchCareer: "Switch Career",
-    resumeBuilder: "Build My Resume",
     settings: "Settings",
     totalXp: "Total XP",
     xpProgressLabel: "XP to next level",
@@ -50,7 +48,6 @@ export const copy: Record<Locale, ProfileCopy> = {
     targetCareer: (career) => `Kerjaya sasaran: ${career}`,
     retakeQuiz: "Ambil Semula Kuiz Personaliti",
     switchCareer: "Tukar Kerjaya",
-    resumeBuilder: "Bina Resume Saya",
     settings: "Tetapan",
     totalXp: "Jumlah XP",
     xpProgressLabel: "XP ke tahap seterusnya",

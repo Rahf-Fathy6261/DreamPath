@@ -356,27 +356,6 @@ input[type="range"].custom-slider::-moz-range-thumb {
   animation: dreamyPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Resume Builder: print the resume sheet only */
-@media print {
-  body.resume-open * {
-    visibility: hidden;
-  }
-  body.resume-open .resume-print,
-  body.resume-open .resume-print * {
-    visibility: visible;
-  }
-  body.resume-open .resume-print {
-    position: absolute;
-    inset: 0 0 auto 0;
-    border: 0;
-    padding: 0;
-    box-shadow: none;
-    max-width: none;
-    zoom: 1 !important;
-    print-color-adjust: exact;
-  }
-}
-
 /* Settings → Reduce motion */
 html[data-reduce-motion="true"] *,
 html[data-reduce-motion="true"] *::before,
@@ -1355,41 +1334,5 @@ html[data-reduce-motion="true"] *::after {
     --color-backdrop-4: #574d7a;
     --color-backdrop-5: #8e80bd;
     --color-backdrop-6: #f6a9cb;
-  }
-
-  /* Resume Builder keeps its own slate and blue design; in the dark theme those shades turn to
-     lavender. The resume sheet itself stays paper white. */
-  html[data-theme="dark"] .resume-ink {
-    --color-white: #463e60;
-    --color-slate-50: #4a4265;
-    --color-slate-100: #524a6f;
-    --color-slate-200: #5d5479;
-    --color-slate-300: #6e6491;
-    --color-slate-400: #a99dc8;
-    --color-slate-500: #c6bcde;
-    --color-slate-600: #d6cdea;
-    --color-slate-700: #e4dcf3;
-    --color-slate-800: #f4effd;
-    --color-slate-900: #faf7ff;
-    --color-blue-100: #6f5ca3;
-    --color-blue-200: #7a6bb0;
-    --color-blue-300: #9d8bd8;
-    --color-blue-400: #b9a6f0;
-    --color-blue-500: #d4c2ff;
-    --color-blue-600: #d4c2ff;
-    --color-blue-800: #e8deff;
-    --color-blue-900: #f1eaff;
-  }
-  html[data-theme="dark"] .resume-paper {
-    --color-white: #ffffff;
-    --color-slate-50: oklch(98.4% 0.003 247.858);
-    --color-slate-200: oklch(92.9% 0.013 255.508);
-    --color-slate-300: oklch(86.9% 0.022 252.894);
-    --color-slate-600: oklch(44.6% 0.043 257.281);
-    --color-slate-800: oklch(27.9% 0.041 260.031);
-    --color-slate-900: oklch(20.8% 0.042 265.755);
-    --color-blue-400: oklch(70.7% 0.165 254.624);
-    --color-blue-900: oklch(37.9% 0.146 265.522);
-    color: var(--color-slate-900);
   }
 }

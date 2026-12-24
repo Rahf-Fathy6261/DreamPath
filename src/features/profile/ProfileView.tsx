@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Award, Compass, Eye, FileText, RotateCcw, Settings, Shield, Wallet } from "lucide-react";
+import { Award, Compass, Eye, RotateCcw, Settings, Shield, Wallet } from "lucide-react";
 import { Badge, Card, PageHeader, ProgressBar } from "@/components/ui";
 import { getCareerById, resolveCareerId } from "@/content/careers";
 import { copy as profileCopy } from "@/content/i18n/sections/profile";
@@ -68,10 +68,6 @@ function ProfileViewContent() {
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{t.retakeQuiz}</span>
-        </Link>
-        <Link href="/resume-builder" className={SECONDARY_LINK}>
-          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{t.resumeBuilder}</span>
         </Link>
         {/* The phone tab bar has no Settings tab. */}
         <Link href="/settings" className={`${SECONDARY_LINK} md:hidden`}>
