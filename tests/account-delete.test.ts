@@ -30,7 +30,9 @@ vi.mock("@supabase/supabase-js", () => ({
 }));
 
 const post = () =>
-  POST(new Request("http://localhost", { method: "POST", body: JSON.stringify({ password: "pw" }) }));
+  POST(
+    new Request("http://localhost", { method: "POST", body: JSON.stringify({ password: "pw" }) })
+  );
 
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://supabase.test");
