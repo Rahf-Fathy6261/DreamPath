@@ -1,15 +1,30 @@
-/** Languages to try, best first. Indonesian is close enough to read Malay when no Malay voice exists. */
-const VOICE_LANGS = { en: ["en-my", "en-gb", "en-us", "en"], ms: ["ms-my", "ms", "id"] } as const;
+/**
+ * Languages to try, best first. Each group is one tier: a human-sounding voice anywhere in the
+ * group beats a robotic one earlier in it. Indonesian reads Malay only when no Malay voice exists.
+ */
+const VOICE_TIERS = {
+  en: [["en-my", "en-gb", "en-us", "en"]],
+  ms: [["ms-my", "ms"], ["id"]],
+} as const;
+
+/** Edge's neural, Chrome's Google, and Apple's Enhanced and Premium voices sound like people. */
+const HUMAN = /natural|neural|online|google|premium|enhanced/i;
+/** Dreamy's voice in both languages, so he sounds like one character (docs/research). */
+const DREAMY = /\b(ava|yasmin)\b/i;
 
 /** The device's best voice for the language, or null when it has none. */
-export function pickVoice<V extends { lang: string }>(
+export function pickVoice<V extends { lang: string; name?: string }>(
   voices: readonly V[],
   locale: "en" | "ms"
 ): V | null {
   const lang = (v: V) => v.lang.toLowerCase().replace("_", "-");
-  for (const want of VOICE_LANGS[locale]) {
-    const hit = voices.find((v) => lang(v) === want || lang(v).startsWith(`${want}-`));
-    if (hit) return hit;
+  for (const tier of VOICE_TIERS[locale]) {
+    const rank = (v: V) =>
+      tier.findIndex((want) => lang(v) === want || lang(v).startsWith(`${want}-`));
+    const score = (v: V) =>
+      (HUMAN.test(v.name ?? "") ? 0 : 100) + (DREAMY.test(v.name ?? "") ? 0 : 10) + rank(v);
+    const best = voices.filter((v) => rank(v) >= 0).sort((a, b) => score(a) - score(b))[0];
+    if (best) return best;
   }
   return null;
 }
@@ -28,7 +43,7 @@ export function speakText(text: string, locale: "en" | "ms" = "en"): boolean {
     utterance.lang = voice?.lang ?? (locale === "ms" ? "ms-MY" : "en-MY");
     if (voice) utterance.voice = voice;
     utterance.rate = 0.95; // Gentle pace for students
-    utterance.pitch = 1.05;
+    utterance.pitch = 1; // A raised pitch makes natural voices sound processed
     speech.speak(utterance);
     return true;
   } catch {
