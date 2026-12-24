@@ -1,4 +1,16 @@
 import type { ScenarioContent } from "@/content/schemas";
+import {
+  AI_GAME,
+  CHIP_GAME,
+  CLOUD_GAME,
+  CYBER_GAME,
+  DATA_GAME,
+  ENERGY_GAME,
+  FINTECH_GAME,
+  LOGISTICS_GAME,
+  SITE_GAME,
+} from "@/content/games/activities";
+import { NIGHT_SHIFT } from "@/content/shifts/night-shift";
 import { AI_DATA_SCIENTIST_SCENARIOS } from "./ai-data-scientist";
 import { CONSTRUCTION_PROJECT_MANAGER_SCENARIOS } from "./construction-project-manager";
 import { CYBERSECURITY_ANALYST_SCENARIOS } from "./cybersecurity-analyst";
@@ -23,8 +35,23 @@ export const SCENARIOS: ScenarioContent[] = [
   ...SUPPLY_CHAIN_LOGISTICS_SCENARIOS,
 ];
 
-export function getScenariosByCareer(careerId: string): ScenarioContent[] {
-  return SCENARIOS.filter((scenario) => scenario.careerId === careerId);
+/** Everything on the simulation page: playable games first, then multiple-choice scenarios. */
+export const SIMULATIONS = [
+  NIGHT_SHIFT,
+  SITE_GAME,
+  CYBER_GAME,
+  FINTECH_GAME,
+  CLOUD_GAME,
+  LOGISTICS_GAME,
+  ENERGY_GAME,
+  CHIP_GAME,
+  DATA_GAME,
+  AI_GAME,
+  ...SCENARIOS,
+];
+
+export function getSimulationsByCareer(careerId: string) {
+  return SIMULATIONS.filter((simulation) => simulation.careerId === careerId);
 }
 
 export function getScenarioById(id: string): ScenarioContent | undefined {

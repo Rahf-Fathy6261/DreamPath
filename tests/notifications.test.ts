@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getQuizzesByCareer } from "@/content/quizzes";
-import { getScenariosByCareer } from "@/content/scenarios";
+import { getSimulationsByCareer } from "@/content/scenarios";
 import { getStudiesByCareer } from "@/content/studies";
 import { buildNotifications, DAILY_QUEST_ID } from "@/features/notifications/logic";
 
@@ -39,7 +39,7 @@ describe("progress notifications", () => {
     const completedActivityIds = [
       ...getStudiesByCareer(CAREER),
       ...getQuizzesByCareer(CAREER),
-      ...getScenariosByCareer(CAREER),
+      ...getSimulationsByCareer(CAREER),
     ].map((activity) => activity.id);
     const result = buildNotifications({ ...fresh, completedActivityIds });
 

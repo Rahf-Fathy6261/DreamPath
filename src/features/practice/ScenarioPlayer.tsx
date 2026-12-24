@@ -6,7 +6,7 @@ import { CheckCircle2, Code2, MessageSquare, RotateCcw, Star, XCircle } from "lu
 import { Badge, Button, Card, PageHeader } from "@/components/ui";
 import { copy } from "@/content/i18n/sections/practice";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
-import { SCENARIOS, getScenariosByCareer } from "@/content/scenarios";
+import { SIMULATIONS, getSimulationsByCareer } from "@/content/scenarios";
 import type { Locale, ScenarioContent } from "@/content/schemas";
 import { PlayerEmptyState, PlayerToolbar } from "@/features/practice/PlayerChrome";
 import { PracticeLoading } from "@/features/practice/PracticeLoading";
@@ -17,6 +17,7 @@ import {
   createInitialScenarioSession,
   getScenarioNode,
 } from "@/features/practice/logic";
+import { SimulationGame } from "@/features/practice/games/SimulationGame";
 import { playSuccessSound } from "@/features/practice/playSuccessSound";
 import { useActivityPlayer } from "@/features/practice/useActivityPlayer";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
@@ -250,8 +251,8 @@ function ScenarioSession({ scenario, locale, backHref }: ScenarioSessionProps) {
 
 export function ScenarioPlayer() {
   const { hydrated, locale, localHref, activities, activity, select } = useActivityPlayer(
-    getScenariosByCareer,
-    SCENARIOS
+    getSimulationsByCareer,
+    SIMULATIONS
   );
 
   if (!hydrated) return <PracticeLoading screen="scenario" locale={locale} />;
@@ -276,12 +277,16 @@ export function ScenarioPlayer() {
         selectedId={activity.id}
         onSelect={select}
       />
-      <ScenarioSession
-        key={activity.id}
-        scenario={activity}
-        locale={locale}
-        backHref={localHref("/modes")}
-      />
+      {"nodes" in activity ? (
+        <ScenarioSession
+          key={activity.id}
+          scenario={activity}
+          locale={locale}
+          backHref={localHref("/modes")}
+        />
+      ) : (
+        <SimulationGame key={activity.id} id={activity.id} locale={locale} localHref={localHref} />
+      )}
     </div>
   );
 }

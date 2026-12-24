@@ -447,6 +447,96 @@
 
 ---
 
+### T-33: Subtler Personality Quiz and First Simulation Game
+
+- **Concern:** The quiz answers gave the jobs away, and the simulation was another quiz. Rewrite the questions and build one playable game, the nursing night shift.
+- **Files:** `src/content/onboarding-quiz.ts`, `src/content/shifts/night-shift.ts`, `src/content/scenarios/**`, `src/content/i18n/sections/{nightShift,practice}.ts`, `src/features/practice/**`, `src/features/{notifications,progression,resume}/**`, `src/app/globals.css`, `tests/**`, `SPEC.md`, `ARCHITECTURE.md`, `DESIGN.md`, `docs/TESTING-PROTOCOL.md`
+- **Blocked by:** T-32
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] No quiz question or answer names a job, tool or workplace; trait scoring is unchanged.
+  - [x] Night Shift plays through three rounds in `en` and `ms`, on desktop and at 375px, by dragging, tapping or keyboard.
+  - [x] Simulated players show that careful play finishes, skipping checks never scores perfectly, and doing nothing fails.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+  - [ ] A nurse and a Bahasa Malaysia reviewer check the patients and readings.
+  - [x] Superseded by T-34: the owner asked for all ten games without waiting for student feedback.
+
+---
+
+### T-34: A Simulation Game for Every Career
+
+- **Concern:** Nine careers still opened with a text simulation, and Night Shift used too much text and did not explain itself. Build four shared game engines covering all ten careers, with drawings and a lesson from Dreamy.
+- **Files:** `src/features/practice/**`, `src/content/{games,shifts,scenarios}/**`, `src/content/i18n/sections/{games,nightShift,siteGame,inspectGames,networkGames,investigateGames}.ts`, `src/components/dreamy/DreamyMascot.tsx`, `src/features/auth/resetLocalData.ts`, `src/app/globals.css`, `supabase/seed.ts`, `docs/usability-testing/**`, `tests/**`, `SPEC.md`, `ARCHITECTURE.md`, `DESIGN.md`
+- **Blocked by:** T-33
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Every career opens with a visual, interactive game of three rounds, in `en` and `ms`.
+  - [x] Dreamy teaches each game on first play. The lesson can be skipped and replayed.
+  - [x] Night Shift shows each reading as a word (for example Fast or Low), instead of an unlabelled gauge.
+  - [x] Simulated players show that careful play wins and careless play loses.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+  - [ ] Field experts and a Bahasa Malaysia reviewer check the content.
+  - [ ] Released only after the last usability testing session.
+
+---
+
+### T-35: Admin Page for Resetting Test Accounts
+
+- **Concern:** Resetting P01 to P22 needed database access, and a browser holding the old progress could upload it again.
+- **Files:** `src/app/admin/page.tsx`, `src/app/api/admin/participants/route.ts`, `src/features/admin/**`, `src/components/layout/AppShell.tsx`, `tests/admin.test.ts`, `docs/DEPLOYMENT.md`, `SPEC.md`, `ARCHITECTURE.md`
+- **Blocked by:** T-34
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] A wrong, missing or short admin password changes nothing.
+  - [x] Only P01 to P22 can be reset, after a confirmation that shows the XP to be lost.
+  - [x] A reset account cannot get its old progress back from a browser.
+  - [ ] `ADMIN_PASSWORD` is set in Vercel and one reset is tried on the live site.
+
+---
+
+### T-36: Fixes From the Usability Test (Labels, Read Aloud, Hide Dreamy)
+
+- **Concern:** In testing, P01 took "Study" for the quiz (T04), students looked for a "workplace scenario" the app called "Simulation" (T08), Read Aloud stayed silent on P01's device, and evaluators saw Dreamy get in the way with no quick way to hide him.
+- **Files:** `src/content/i18n/**`, `src/features/practice/ReadAloudButton.tsx`, `src/utils/sound.ts`, `src/components/dreamy/AskDreamyOverlay.tsx`, `tests/sound.test.ts`, `SPEC.md`, `TICKETS.md`
+- **Blocked by:** T-35
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Practice, Home cards, notifications and the landing page say "Read a lesson", "Take the quiz" and "Workplace scenario" (`ms`: "Baca pelajaran", "Jawab kuiz", "Senario tempat kerja").
+  - [x] Read Aloud picks a voice the device has, is a larger filled button, and shows a message when the device cannot speak.
+  - [x] Dreamy's ✕ asks "Want me to hide?" with "No, stay" and "Yes, hide" below the bubble; only "Yes" turns on Hide Dreamy.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
+### T-37: Remove the Resume Builder
+
+- **Concern:** T09 and T10 used the resume builder and had two of the three lowest success rates (79% and 80%). The PDF could not be saved on iPad. With the lecturer's agreement on 23 December, it is removed rather than rebuilt.
+- **Files:** `src/app/resume-builder/**`, `src/features/resume/**`, `src/content/resume-personas.ts`, `src/content/i18n/sections/{resume,profile}.ts`, `src/features/profile/ProfileView.tsx`, `src/app/globals.css`, `tests/resume.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
+- **Blocked by:** T-36
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Profile has no "Build My Resume" button and `/resume-builder` no longer exists.
+  - [x] No resume code, copy, styles or made-up personas remain.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
+### T-38: Dreamy's Site Guide
+
+- **Concern:** In testing, students missed features they had to find on their own (Read Aloud, Hide Dreamy, the practice kinds), and several needed hints. On first sign-in, Dreamy now walks them through the whole site.
+- **Files:** `src/features/guide/**`, `src/content/i18n/sections/{guide,settings}.ts`, `src/components/dreamy/DreamyMascot.tsx`, `src/components/layout/AppShell.tsx`, `src/features/{careers/CareerExplorerView,practice/PracticeHubView,leaderboard/LeaderboardView,profile/ProfileView,settings/SettingsView}.tsx`, `src/features/auth/resetLocalData.ts`, `src/app/globals.css`, `src/utils/sound.ts`, `scripts/record-dreamy-voice.mjs`, `public/audio/dreamy/**`, `tests/{guide,sound}.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
+- **Blocked by:** T-37
+- **Change type:** `new feature`
+- **Acceptance criteria:**
+  - [x] The guide starts once per device after onboarding, in 8 steps across 3 parts, and can be skipped or finished later on every step.
+  - [x] The first step asks whether Dreamy should read aloud; Settings has Replay guide.
+  - [x] The page dims, the feature glows, and Dreamy flies beside it with a matching expression; reduce motion turns the movement off.
+  - [x] All guide text exists in English and Bahasa Malaysia.
+  - [x] Dreamy speaks with recorded ElevenLabs voice (Jessica, with a tone cue per step, in both languages), and a test fails if a line changes without being recorded again.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:

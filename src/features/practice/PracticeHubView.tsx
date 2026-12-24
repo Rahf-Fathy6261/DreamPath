@@ -109,6 +109,7 @@ export function PracticeHubView() {
           return (
             <Card
               key={kind}
+              data-guide={`practice-${kind}`}
               className="flex flex-col justify-between hover:shadow-card transition-shadow"
             >
               <div className="flex flex-col gap-4">

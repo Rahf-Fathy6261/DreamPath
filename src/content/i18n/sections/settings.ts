@@ -17,6 +17,9 @@ interface SettingsCopy {
   reduceMotionHint: string;
   hideDreamy: string;
   hideDreamyHint: string;
+  replayGuide: string;
+  replayGuideHint: string;
+  replayGuideButton: string;
   dreamyHiddenTitle: string;
   dreamyHiddenHint: string;
   openSettings: string;
@@ -52,6 +55,7 @@ interface SettingsCopy {
       badRequest: string;
       unauthorized: string;
       unavailable: string;
+      sharedAccount: string;
       failed: string;
       network: string;
     };
@@ -76,6 +80,9 @@ export const copy: Record<Locale, SettingsCopy> = {
     reduceMotionHint: "Fewer animations and moving effects",
     hideDreamy: "Hide Dreamy",
     hideDreamyHint: "Hides the AI chatbot and the mascot",
+    replayGuide: "Dreamy's guide",
+    replayGuideHint: "Take the tour of DreamPath again",
+    replayGuideButton: "Replay",
     dreamyHiddenTitle: "Dreamy is hidden",
     dreamyHiddenHint: "Turn off Hide Dreamy in Settings to chat with Dreamy again.",
     openSettings: "Open Settings",
@@ -114,6 +121,7 @@ export const copy: Record<Locale, SettingsCopy> = {
         badRequest: "We could not read your password. Please enter it again.",
         unauthorized: "Wrong password, or you have been signed out. Try again or sign in again.",
         unavailable: "Account deletion is not available right now. Please tell your teacher.",
+        sharedAccount: "The demo account is shared by everyone, so it cannot be deleted.",
         failed: "We could not delete your account. Please try again.",
         network: "Network problem. Check your internet connection and try again.",
       },
@@ -136,6 +144,9 @@ export const copy: Record<Locale, SettingsCopy> = {
     reduceMotionHint: "Kurangkan animasi dan kesan bergerak",
     hideDreamy: "Sembunyikan Dreamy",
     hideDreamyHint: "Menyembunyikan chatbot AI dan maskot",
+    replayGuide: "Panduan Dreamy",
+    replayGuideHint: "Ikuti lawatan DreamPath sekali lagi",
+    replayGuideButton: "Main semula",
     dreamyHiddenTitle: "Dreamy disembunyikan",
     dreamyHiddenHint: "Matikan Sembunyikan Dreamy di Tetapan untuk berbual dengan Dreamy semula.",
     openSettings: "Buka Tetapan",
@@ -175,6 +186,7 @@ export const copy: Record<Locale, SettingsCopy> = {
         unauthorized:
           "Kata laluan salah, atau anda telah dilog keluar. Cuba lagi atau log masuk semula.",
         unavailable: "Pemadaman akaun tidak tersedia buat masa ini. Sila beritahu guru anda.",
+        sharedAccount: "Akaun demo dikongsi oleh semua orang, jadi ia tidak boleh dipadam.",
         failed: "Kami tidak dapat memadam akaun anda. Sila cuba lagi.",
         network: "Masalah rangkaian. Semak sambungan internet anda dan cuba lagi.",
       },

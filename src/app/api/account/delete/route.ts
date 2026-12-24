@@ -37,6 +37,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
 
+  // Everyone signs in to the demo account with the same public password, so one student must not delete it for all.
+  const demoEmail = process.env.NEXT_PUBLIC_DEMO_EMAIL || "demo.student@dreampath.example";
+  if (user.email.toLowerCase() === demoEmail.toLowerCase()) {
+    return NextResponse.json(
+      { error: "The shared demo account cannot be deleted." },
+      { status: 403 }
+    );
+  }
+
   // Re-verify password with an isolated auth check
   const verifyClient = createClient(url, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false },

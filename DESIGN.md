@@ -144,7 +144,7 @@ Every pastel accent is paired with a designated deep-toned text color to guarant
 
 ### 3.3 Dark Theme: Lavender Dusk
 
-A soft pastel purple rather than a near-black. Cards sit lighter than the page, accents become light pastels, and the tokens keep their names, so components need no changes. Values live in `src/app/globals.css` under `html[data-theme="dark"]`.
+A soft pastel purple rather than a near-black. Cards sit lighter than the page, accents become light pastels, and the tokens keep their names, so components need no changes. Values live in `src/app/globals.css` under `html[data-theme="dark"]`. The simulation games always use them, in both themes, through the `.night-scope` class. Their drawings use the `scene-*` and `person-*` tokens in the same file.
 
 | Token                               | Dark value            | Role                             |
 | ----------------------------------- | --------------------- | -------------------------------- |
@@ -253,7 +253,7 @@ space-2xl:  3.0rem  (48px)  •  Hero section vertical breathing room
   3. `Practice` (`/modes`)
   4. `Leaderboard` (`/leaderboard`)
   5. `Profile` (`/profile`)
-     _(Note: "Ask Dreamy" is a global floating 3D mascot, and "Resume Builder" is accessed exclusively via the Profile button)._
+     _(Note: "Ask Dreamy" is a global floating 3D mascot)._
 - **Active Navigation Item:** `bg-[#D1E4FC]` (`bg-primary-fixed`), `text-[#091D2E] font-bold`, `rounded-xl`, `shadow-xs`.
 - **Inactive Navigation Item:** `text-[#43474C] hover:bg-[#EAE8E1] hover:text-[#1B1C18]`, `rounded-xl`.
 
@@ -300,6 +300,12 @@ space-2xl:  3.0rem  (48px)  •  Hero section vertical breathing room
   `fixed bottom-20 md:bottom-6 right-3 sm:right-6 md:right-8 z-[70] w-[94vw] sm:w-[480px] md:w-[540px] h-[640px] max-h-[85vh] bg-[#F8F7F4] border border-[#E8E5DC] rounded-3xl shadow-2xl flex flex-col overflow-hidden`.
   - User bubbles: `bg-[#CFE2FA] text-[#1E3A8A] font-medium px-4 py-2.5 rounded-2xl rounded-tr-xs text-sm shadow-xs`.
   - AI responses: pure white (`#FFFFFF`) `rounded-2xl` cards with `border border-[#E8E5DC]`.
+
+### 8.6 Dreamy's Site Guide
+
+- **Dusk:** the page dims under `--guide-scrim` (deep purple at 80%) with a `--guide-edge` vignette. The feature being explained stays lit inside a rounded spotlight with a `--guide-halo` light-purple ring that slowly pulses.
+- **Dreamy and his bubble:** Dreamy stays full size and glows. His white bubble's tail points at him; the bubble holds his words only. Buttons, progress dots, "Finish later" and "Skip guide" sit in a row below the bubble.
+- **Motion:** the spotlight and Dreamy spring between features (0.65 to 0.75 s, `--guide-ease`), the bubble pops in and the words type out. Only transform, opacity and the spotlight box move. With reduce motion on, everything jumps into place and the words appear at once.
 
 ---
 

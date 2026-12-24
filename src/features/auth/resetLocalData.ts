@@ -5,6 +5,8 @@ const STUDENT_DATA_KEYS = [
   "dreampath-profile",
   "dreampath-settings",
   "dreampath-notifications",
+  "dreampath-tutorials",
+  "dreampath-guide",
 ];
 
 /** Removes everything DreamPath saved in this browser for the current student. */

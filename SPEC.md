@@ -25,7 +25,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 
 - **Removed:** Moonrise, Starlight, Aurora, Galaxy tiers; `/parent` page, parent PIN/lock, screen-time timers, `parentName`/`parentEmail` fields; `/achievements` page; old 3-question aptitude quiz (`src/data/aptitude.ts`, replaced by the 8-question onboarding personality quiz).
 - **Deferred (see `IDEAS.md`):** Ask Dreamy Gemini/Firebase LLM follow-ups, real O*NET/ESCO API sync, verified parent email workflow.
-- **Pre-Agreed Cut Order (if short on time):** (1) Ask Dreamy LLM → (3) Core content >6/6/6 → (4) Malay content >3/3/3 for core → (5) Resume Builder → (6) Notifications. **Never cut:** core learning loop, real-student testing, consent/privacy basics, game-math tests.
+- **Pre-Agreed Cut Order (if short on time):** (1) Ask Dreamy LLM → (3) Core content >6/6/6 → (4) Malay content >3/3/3 for core → (5) Resume Builder (cut in T-37) → (6) Notifications. **Never cut:** core learning loop, real-student testing, consent/privacy basics, game-math tests.
 
 ---
 
@@ -46,33 +46,32 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 
 ---
 
-## 5. Routes Table (Per `docs/CURRENT-STATE.md`)
+## 5. Routes Table
 
-| Route                      | Status      | Current Gap / Target Work                                                                                                                                                                              |
-| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/`                        | **Done**    | First-time visitors see a public landing page; onboarded or signed-in students see the dashboard (live XP, level, virtual salary, career skills, roadmap, recommendations, daily quest), in `en`/`ms`. |
-| `/paths`                   | **Done**    | Short card for each of the 10 careers (your career first); each opens `/paths/[careerId]`.                                                                                                             |
-| `/paths/[careerId]`        | **Done**    | One career in full: description, starting salary, demand and growth, pay bands, top skills, SPM to university pathway, practice links, make-this-my-career, Return to Careers Page.                    |
-| `/modes`                   | **Done**    | Practice hub with level progress and real activity counts for the active career, in `en`/`ms`.                                                                                                         |
-| `/modes/study`             | **Done**    | Lesson reader with key terms, read-aloud and a one-time XP reward.                                                                                                                                     |
-| `/modes/quiz`              | **Done**    | 5-question player with instant feedback, stars and XP.                                                                                                                                                 |
-| `/simulation`              | **Done**    | Data-driven multi-node scenario player. Choice XP is shown after choosing.                                                                                                                             |
-| `/leaderboard`             | **Done**    | Labelled dummy players, plus opted-in accounts from Supabase; career filter; `en`/`ms`.                                                                                                                |
-| `/profile`                 | **Done**    | Level, salary, skills, activity count, leaderboard opt-in, retake quiz, switch career, Resume Builder link.                                                                                            |
-| `/settings`                | **Done**    | Language, read-aloud, sound effects, reduce motion, sign out and delete (Section 9).                                                                                                                   |
-| `/ask-dreamy` (+ overlay)  | **Done**    | Answers salary, demand, skills, pathway, and match questions for all 10 careers in `en`/`ms`. Match cards rank by the 5 shared practice skills, so several careers can tie.                            |
-| `/resume-builder`          | **Done**    | Student types the details and prints or saves a PDF. Dummy accounts are prefilled with a made-up persona. Typed details are never saved (Section 9).                                                   |
-| `/notifications`           | **Done**    | Alerts built only from the student's own progress (next lesson, quiz and scenario, daily quest, level, career complete). Read state is kept in the browser.                                            |
-| `/onboarding`              | **Done**    | Step 1: sign in, register with consent, or **Demo Student**.                                                                                                                                           |
-| `/onboarding/profile`      | **Done**    | Step 2: **Form 1–5** and 2–3 favourite subjects.                                                                                                                                                       |
-| `/onboarding/invite`       | **Done**    | Step 3: invitation and profile recap; dev-only shortcut behind `NEXT_PUBLIC_DEV_SHORTCUTS`.                                                                                                            |
-| `/onboarding/quiz`         | **Done**    | Step 4: 8 bilingual questions.                                                                                                                                                                         |
-| `/onboarding/results`      | **Done**    | Step 5: top 3 matches. Sends the student to the quiz if there are fewer than 8 answers.                                                                                                                |
-| `/onboarding/confirm`      | **Done**    | Step 6: confirm the career and open `/`.                                                                                                                                                               |
-| `/api/account/delete`      | **Done**    | Verifies the password and deletes the account. Not yet tested against a live Supabase project.                                                                                                         |
-| `/parent`, `/achievements` | **Removed** | Delete routes and remove all parent-lock, screen-time, mock-interview, and achievement dead code.                                                                                                      |
-
-_(`docs/CURRENT-STATE.md` records the original audit, when no route was Done.)_
+| Route                      | Status      | Current Gap / Target Work                                                                                                                                                                                                                                           |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                        | **Done**    | First-time visitors see a public landing page; onboarded or signed-in students see the dashboard (live XP, level, virtual salary, career skills, roadmap, recommendations, daily quest), in `en`/`ms`.                                                              |
+| `/paths`                   | **Done**    | Short card for each of the 10 careers (your career first); each opens `/paths/[careerId]`.                                                                                                                                                                          |
+| `/paths/[careerId]`        | **Done**    | One career in full: description, starting salary, demand and growth, pay bands, top skills, SPM to university pathway, practice links, make-this-my-career, Return to Careers Page.                                                                                 |
+| `/modes`                   | **Done**    | Practice hub with level progress and real activity counts for the active career, in `en`/`ms`.                                                                                                                                                                      |
+| `/modes/study`             | **Done**    | Lesson reader ("Read a lesson") with key terms, read-aloud and a one-time XP reward. Read Aloud picks a voice the device has and says so when there is none.                                                                                                        |
+| `/modes/quiz`              | **Done**    | 5-question player with instant feedback, stars and XP.                                                                                                                                                                                                              |
+| `/simulation`              | **Done**    | Every career opens with a playable game (Section 6.4), shown to students as a "Workplace scenario". The multi-node text scenarios stay available beside it; choice XP is shown after choosing.                                                                      |
+| `/leaderboard`             | **Done**    | Labelled dummy players, plus opted-in accounts from Supabase; career filter; `en`/`ms`.                                                                                                                                                                             |
+| `/profile`                 | **Done**    | Level, salary, skills, activity count, leaderboard opt-in, retake quiz, switch career (the Resume Builder was removed after the usability test, T-37).                                                                                                              |
+| `/settings`                | **Done**    | Language, read-aloud, sound effects, reduce motion, Replay guide, sign out and delete (Section 9).                                                                                                                                                                  |
+| `/ask-dreamy` (+ overlay)  | **Done**    | Answers salary, demand, skills, pathway, and match questions for all 10 careers in `en`/`ms`. Match cards rank by the 5 shared practice skills, so several careers can tie. The floating Dreamy has a ✕ that asks "Want me to hide?" before turning on Hide Dreamy. |
+| `/notifications`           | **Done**    | Alerts built only from the student's own progress (next lesson, quiz and scenario, daily quest, level, career complete). Read state is kept in the browser.                                                                                                         |
+| `/onboarding`              | **Done**    | Step 1: sign in, register with consent, or **Demo Student**.                                                                                                                                                                                                        |
+| `/onboarding/profile`      | **Done**    | Step 2: **Form 1–5** and 2–3 favourite subjects.                                                                                                                                                                                                                    |
+| `/onboarding/invite`       | **Done**    | Step 3: invitation and profile recap; dev-only shortcut behind `NEXT_PUBLIC_DEV_SHORTCUTS`.                                                                                                                                                                         |
+| `/onboarding/quiz`         | **Done**    | Step 4: 8 bilingual questions.                                                                                                                                                                                                                                      |
+| `/onboarding/results`      | **Done**    | Step 5: top 3 matches. Sends the student to the quiz if there are fewer than 8 answers.                                                                                                                                                                             |
+| `/onboarding/confirm`      | **Done**    | Step 6: confirm the career and open `/`.                                                                                                                                                                                                                            |
+| `/api/account/delete`      | **Done**    | Verifies the password and deletes the account. Not yet tested against a live Supabase project.                                                                                                                                                                      |
+| `/admin`                   | **Done**    | Research team only. One password opens a list of the test accounts P01 to P22 and resets one at a time. English only, not linked from the app, hidden from search engines.                                                                                          |
+| `/api/admin/participants`  | **Done**    | Checks `ADMIN_PASSWORD`, then lists P01 to P22 or replaces one with a blank account. Refuses every other account.                                                                                                                                                   |
+| `/parent`, `/achievements` | **Removed** | Delete routes and remove all parent-lock, screen-time, mock-interview, and achievement dead code.                                                                                                                                                                   |
 
 ---
 
@@ -86,6 +85,7 @@ Every XP gain routes through pure domain functions. Activity completions are **i
 - **Quiz (5 questions):** `Quiz XP = 20 + (correctCount × 8)` → range `20 XP` (0/5) to `60 XP` (5/5).
   - **Star Rating:** `3★` if `>= 80%` (4–5/5), `2★` if `60%–79%` (3/5), `1★` if `< 60%` (0–2/5).
 - **Simulation Scenario:** Sum of unique visited choice `xp` + terminal node `xp` (max ~`120 XP` per scenario).
+- **Simulation Game:** `+115 XP` once per game, on finishing all three rounds, whatever the stars (problem-solving `45` and one skill of the career `35`). A failed round pays nothing and can be retried at once.
 - **Daily Quest:** `+80 XP` once per quest ID. It unlocks after the student completes any lesson, quiz or scenario in the active career (current quest ID `quest-btn-1`; it does not reset each day).
 - **Level Formula:** `Level = Math.max(1, Math.floor(totalXp / 300) + 1)` (next level every `300 XP`).
 
@@ -110,7 +110,7 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
 ### 6.3 Onboarding Career Matching Rules
 
 - **Allowed Education Levels:** **Form 1 to Form 5** (ages 13–17). The owner widened the audience from Form 1–5. Practice content was first written for ages 13–17 and needs review for Form 4–5.
-- **Subjects & Quiz Inputs:** Student picks 2–3 of 6 subjects (`Mathematics`, `Science`, `Computing & Tech`, `Languages`, `Art & Design`, `Business & Economics`) and answers 8 scenario-style questions covering work preferences, problem-solving style, and interests. Each chosen option adds `+2` to its primary trait and `+1` to its secondary trait across 5 traits: `AN` (Analytical), `CR` (Creative), `SO` (Social), `BU` (Builder), `EN` (Entrepreneurial).
+- **Subjects & Quiz Inputs:** Student picks 2–3 of 6 subjects (`Mathematics`, `Science`, `Computing & Tech`, `Languages`, `Art & Design`, `Business & Economics`) and answers 8 questions about everyday moments (a trip, a free Saturday, a new game). Questions and answers never name a job, tool or workplace, so the matches are not given away. Each chosen option adds `+2` to its primary trait and `+1` to its secondary trait across 5 traits: `AN` (Analytical), `CR` (Creative), `SO` (Social), `BU` (Builder), `EN` (Entrepreneurial).
 - **Scoring Formula (All 10 App Careers):**
   1. `traitDot = sum(userTraits[t] * career.traitWeights[t])`; `traitNorm = maxTraitDot > 0 ? traitDot / maxTraitDot : 0`.
   2. `subjectPts = sum(career.subjectWeights[s] ?? 0)` for selected subjects; `subjectNorm = subjectPts / (3 * selectedSubjects.length)`.
@@ -145,6 +145,27 @@ $$\text{Simulated Salary (RM)} = \text{round}\Big(\text{baseSalary} \times 0.30 
   5. `/onboarding/results` (Career Matching): Top 3 career cards (`#1 Best Match`, `#2`, `#3`) with `%` match, `"Estimated (MY)"` salary range + `salarySource`, top 3 skills, bilingual template match reason, **Choose This Career** → `/onboarding/confirm`, or **Retake the quiz** → `/onboarding/quiz`.
   6. `/onboarding/confirm` (Confirmation): "Are you sure?" summary card; confirming commits `education_level`, `favourite_subjects`, and `active_career_id` and opens `/`. Retaking from `/profile` enters `/onboarding/quiz` directly using saved `education_level` and `favourite_subjects`.
 
+### 6.4 Simulation Games
+
+- **Status:** all ten careers open with a playable game. The text scenarios stay available beside it. The games are built on a branch and go live only after the usability testing sessions end, because the live site must not change during testing.
+- **Games:** four engines, each reused with different rules, pictures and words.
+
+| Engine       | What makes it hard                                                                 | Careers and games                                                                  |
+| ------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Control room | Too few staff, and problems get worse while waiting                                | Nursing: Night Shift. Construction: Tower Rush                                     |
+| Inspector    | Rules keep being added. Too strict blocks honest people, too loose lets threats in | Cybersecurity: Gatekeeper. Islamic Fintech: Clean Money                            |
+| Network      | Demand grows faster than the budget                                                | Cloud: Stay Online. Logistics: Full Shelves. Green Energy: Lights On               |
+| Investigator | Only a few tests, and some clues mislead                                           | Semiconductor: Chip Detective. Data Analytics: Find the Drop. AI: Fool the Machine |
+
+- **Rounds:** three in every game. Round 1 teaches, round 2 adds a rule, round 3 forces a trade-off. Content is drawn at random, so replays differ.
+- **First play:** Dreamy teaches one step at a time on a small practice version, with everything else dimmed and the clock stopped. It can be skipped, and "Show me how" replays it. Which lessons were seen is kept on the device only.
+- **Failing:** a round can be lost, with an explanation and an instant retry. A failed attempt counts as `2` mistakes. In Night Shift nobody dies.
+- **Stars:** `3★` for 0–1 mistakes, `2★` for 2–4, otherwise `1★`. Stars are shown, not saved.
+- **Relaxed mode:** in games with a clock, time stops while the player decides. The Inspector and Investigator games have no clock.
+- **Reflection:** each game ends by asking if the student would enjoy this work. The answer is not saved.
+- **Access:** everything that can be dragged can also be tapped or used from a keyboard. Tabbing away pauses the game.
+- **Content review:** all facts are AI-drafted and simplified. Someone who knows each field (nursing, Islamic finance, cybersecurity and energy first) and a Bahasa Malaysia reviewer must check them before content freeze.
+
 ---
 
 ## 7. Data Schemas (Validated by Zod)
@@ -155,6 +176,8 @@ All content lives in typed data modules (`src/content/`), never hardcoded in pag
   `id`, `family` (`technology|engineering|healthcare|finance|sustainability|construction|business`), `icon`, `baseSalary` (RM/mo), `salaryRange: { entry: [min, max], mid: [min, max], senior: [min, max] }`, `coreSkills: SkillId[]`, `i18n: Record<'en'|'ms', { title, subtitle, description, marketDemand, growthTrend, topSkills (exactly 3), spmSubjects, preUPaths, degreePathway, uniExamples, salaryRange, salarySource }>`. `i18n.*.salaryRange` is the displayed starting-salary text (with any notes) and must match `salaryRange.entry`.
 - **`DreamyCareerEntry`** (`src/content/dreamy-kb.ts`, built from the catalog):
   `careerId`, `salaryRange`, `estimatedBadge: "Estimated (MY)"`, `keywords` (EN/BM question triggers), `i18n: Record<'en'|'ms', { title, subtitle, summary, matchReason, salarySource }>`, `routes` (university routes with SPM requirements, Pre-U, and degree in both languages).
+- **`ShiftCase`** (`src/content/shifts/night-shift.ts`): `id`, `tier: 'danger'|'urgent'|'minor'`, `contagious?`, `ambulance?`, `vitals`, `i18n: Record<'en'|'ms', { name, words, sign, truth }>`.
+- **Game content** (`src/content/games/`): `activities.ts` (id, career, title, XP and skills of each game) and one theme file per engine. Types come from the engines in `src/features/practice/`, and each engine's test file checks its themes.
 - **`Scenario`** (`src/content/scenarios/<careerId>.ts`):
   `id`, `careerId`, `startNodeId`, `i18n: Record<'en'|'ms', { title, categoryBadge, description }>`, `nodes: ScenarioNode[]`.
   Each `ScenarioNode` has `nodeId`, `type: 'decision'|'mentor'|'terminal'`, `i18n: Record<'en'|'ms', { prompt, npcName?, npcRole?, npcDialogue? }>`, `choices?: { choiceId, nextNodeId, isCorrect, skillImpacts: { skillId, xp, competencyDelta }[], i18n: Record<'en'|'ms', { label, explanation }> }[]`, `terminalOutcome?: { stars: 1|2|3, xpReward, i18n: Record<'en'|'ms', { title, summary }> }`.
@@ -202,11 +225,11 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ## 9. Privacy & Data Protection Rules (Minors, Ages 13–17, PDPA)
 
-- **Minimal Collection:** Registration collects only `nickname` (`username`), `email`, `password`, and `consent_accepted_at` (`TIMESTAMPTZ`). Onboarding stores only `education_level`, `favourite_subjects`, and `active_career_id` (**never** raw quiz answers). Zero real-name, school, phone, age, or parent-contact fields in the database; none in the UI except the unsaved Resume Builder fields below.
+- **Minimal Collection:** Registration collects only `nickname` (`username`), `email`, `password`, and `consent_accepted_at` (`TIMESTAMPTZ`). Onboarding stores only `education_level`, `favourite_subjects`, and `active_career_id` (**never** raw quiz answers). Zero real-name, school, phone, age, or parent-contact fields in the database; none in the UI.
 - **Consent:** Mandatory registration checkbox: _"I confirm I have my parent or guardian's permission to use DreamPath."_ Timestamp stored in `profiles.consent_accepted_at`. Report documents that production requires verified parental consent and university ethics sign-off prior to under-18 testing.
-- **Resume Builder:** the student may type a name, school, email, phone and achievements. These stay in the page's memory only: never saved, synced, logged or sent, cleared on leaving or reloading the page, and present only in the PDF the student prints. Dummy accounts are prefilled with obviously made-up details (`src/content/resume-personas.ts`). This is the only place such fields appear.
+- **Dreamy's guide:** after onboarding, Dreamy walks the student through Home, Explore Careers, Practice, Leaderboard, Profile and Settings in 8 skippable steps. Whether it was finished, paused or skipped is kept on this device only (`dreampath-guide`); nothing about it is sent anywhere. Replay guide in Settings starts it again. Dreamy's spoken lines are MP3s recorded ahead of time with ElevenLabs (`scripts/record-dreamy-voice.mjs`, free plan, credited to elevenlabs.io on the first step), so the browser sends nothing to a voice service; if a file cannot play, the device's own voice reads the line.
 - **Shared test devices:** Sign Out reloads the app; when signed in to an account it also clears the data saved in the browser. Without an account, Settings offers **Delete My Data**, which clears this device without asking for a password.
-- **Account Deletion:** Settings → "Delete My Account" → user re-enters password → `POST /api/account/delete` verifies credentials and deletes the user via server-only `SUPABASE_SERVICE_ROLE_KEY`, cascading `profiles`, `user_progress`, and `user_skills`. Service-role key never enters client bundles.
+- **Account Deletion:** Settings → "Delete My Account" → user re-enters password → `POST /api/account/delete` verifies credentials and deletes the user via server-only `SUPABASE_SERVICE_ROLE_KEY`, cascading `profiles`, `user_progress`, and `user_skills`. Service-role key never enters client bundles. The shared demo account (`NEXT_PUBLIC_DEMO_EMAIL`) is refused with 403, because its password is public.
 - **Public vs. Private Data (RLS):** `profiles` private columns (`email`, `consent_accepted_at`) are readable only by `auth.uid() = id`. The leaderboard reads a restricted public view exposing **only `username`, `avatar_char`, `total_xp`, `simulated_salary`, `active_career_id`** for seeded dummy accounts and real users with `leaderboard_opt_in = true` (default `false`).
 - **Demo & Testing Hygiene:** Seed scripts populate dummy test accounts only; zero real student data in screenshots, git, or public demos. Never send personal identifiers to any future LLM endpoint.
 
@@ -214,7 +237,7 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ## 10. UI Rules
 
-- **Single Design System (`DESIGN.md`):** Light theme by default (`#fbf9f2` warm oat canvas, `#ffffff` cards, `#e8e5dc` hairlines, `#cfe2fa` sky primary, `#d3e8da` sage secondary, `#1b1c18` ink). **No clinical blue** (`#2563EB`, `#F1F5F9`) and no leftover dark-mode pages, except that the owner keeps the original designs of `/resume-builder` and `/notifications`, including their blue and slate colours. A pastel purple dark theme ("lavender dusk", tokens in `DESIGN.md` section 3.3) is chosen in Settings (Light, Dark or Match device) or with the moon button; it changes tokens only and printing stays light.
+- **Single Design System (`DESIGN.md`):** Light theme by default (`#fbf9f2` warm oat canvas, `#ffffff` cards, `#e8e5dc` hairlines, `#cfe2fa` sky primary, `#d3e8da` sage secondary, `#1b1c18` ink). **No clinical blue** (`#2563EB`, `#F1F5F9`) and no leftover dark-mode pages, except that the owner keeps the original design of `/notifications`, including its blue and slate colours. A pastel purple dark theme ("lavender dusk", tokens in `DESIGN.md` section 3.3) is chosen in Settings (Light, Dark or Match device) or with the moon button; it changes tokens only and printing stays light.
 - **Motion:** small and purposeful. A page settles in once, controls answer the student's action (dialogs, quiz questions, theme switch, progress bars), and the landing sky drifts slowly. Settings → Reduce motion and the device preference stop all of it.
 - **Tokens Only & One Component Set:** All shared controls live in `src/components/ui/` using CSS/Tailwind theme tokens — no inline ad-hoc hex colors in pages.
 - **Layout & Typography:** `Plus Jakarta Sans` (`font-sans`), progressive rounding (`rounded-xl`–`rounded-3xl`), fixed 5-item sidebar (`Home`, `Explore Careers`, `Practice`, `Leaderboard`, `Profile` + bottom `Settings`), floating Ask Dreamy mascot/drawer.
@@ -223,7 +246,7 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ## 11. Definition of Done
 
-1. Clean repo (`docs/CURRENT-STATE.md` issues resolved: no `/parent`, `/achievements`, unused scripts, or Next.js security error).
+1. Clean repo (the 28 Nov audit issues resolved: no `/parent`, `/achievements`, unused scripts, or Next.js security error).
 2. Supabase Auth + RLS + seeded dummy data + password-confirmed cascading account deletion working end-to-end.
 3. Core loop (Study → 5-Q Quiz → Multi-node Scenario → XP/Salary/Level → Profile/Leaderboard) works identically for all 10 data-driven careers (`3` core tracks at `>=2/2/2`, aiming `10/10/10`; `7` starter tracks at `>=1/1/1`) in `en` and `ms`.
 4. All game-math, scenario-graph integrity, and Zod/i18n content validation tests pass in Vitest; `tsc --noEmit`, ESLint, Prettier, and `next build` pass in GitHub Actions CI.

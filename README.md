@@ -1,6 +1,20 @@
 # DreamPath
 
-A bilingual (English & Bahasa Malaysia) career exploration web app for Malaysian secondary school students aged 13–17 (Nebula tier). Built with Next.js App Router, React 19, TypeScript, Tailwind CSS v4, Zustand, Zod, and Supabase.
+A bilingual (English and Bahasa Malaysia) career exploration web app for Malaysian secondary school students aged 13 to 17. Students take a short personality and subject quiz, get matched to one of 10 high-demand Malaysian careers, and then practise for it through lessons, quizzes and branching workplace scenarios. XP, a virtual salary and a leaderboard show their progress, and Dreamy, a 3D mascot, guides them and answers questions.
+
+**Live site:** https://dream-path-lime.vercel.app. Press **Try Demo Student** on the first page to look around without making an account.
+
+WIA2010 Human-Computer Interaction, group O2G2: Yik Sheng (leader), Nabila, Azzam, Bima, Orin, Tian Yu Hang, Jun Yu Chua and Vito, with three evaluators.
+
+## Changes made after usability testing
+
+We tested the app with 22 participants (SUS mean 70.5, 92% task success) and changed only what the results pointed to:
+
+- **Clearer practice labels.** "Study" became "Lessons" and "Read a lesson", the quiz button reads "Take the quiz", and "Simulation" became "Workplace scenarios" (tasks T04, T07, T08).
+- **Read Aloud fixed and enlarged.** It picks the most natural voice on the device and says so when there is none (T08).
+- **Resume builder removed.** It had two of the three lowest success rates and could not save a PDF on iPad (T09, T10).
+- **A hide button on Dreamy that asks first,** because evaluators saw him cover content and draw wrong clicks.
+- **Dreamy's guide on first sign-in.** Eight short steps in three parts walk through the site, with an optional recorded voice made with [ElevenLabs](https://elevenlabs.io) (T02 and hints across all tasks).
 
 ## Setup
 

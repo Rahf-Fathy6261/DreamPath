@@ -117,7 +117,7 @@ export function LeaderboardView() {
       </div>
 
       {/* Leaderboard Table */}
-      <Card padding="none" className="overflow-hidden">
+      <Card padding="none" className="overflow-hidden" data-guide="leaderboard">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
