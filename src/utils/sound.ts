@@ -51,7 +51,21 @@ export function speakText(text: string, locale: "en" | "ms" = "en"): boolean {
   }
 }
 
+let recording: HTMLAudioElement | null = null;
+
+/** Plays a recorded line; if the file is missing or the browser blocks it, the device's voice reads the text. */
+export function playRecording(src: string, text: string, locale: "en" | "ms" = "en") {
+  stopSpeaking();
+  const line = new Audio(src);
+  recording = line;
+  line.play().catch(() => {
+    if (recording === line) speakText(text, locale);
+  });
+}
+
 export function stopSpeaking() {
+  recording?.pause();
+  recording = null;
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }

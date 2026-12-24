@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { copy } from "@/content/i18n/sections/guide";
 import { placeGroup } from "@/features/guide/place";
@@ -57,5 +58,23 @@ describe("placeGroup", () => {
     expect(placeGroup({ x: 40, y: 20, w: 500, h: 760 }, size, view)).toEqual({ x: 558, y: 20 });
     const tooBig = placeGroup({ x: 0, y: 0, w: 1280, h: 800 }, size, view);
     expect(tooBig).toEqual({ x: 768, y: 548 });
+  });
+});
+
+describe("Dreamy's recorded voice", () => {
+  // The MP3s must say exactly what the bubble shows; re-run scripts/record-dreamy-voice.mjs after edits.
+  it("has a recording for every spoken line, matching the current text", () => {
+    const dir = "public/audio/dreamy";
+    const recorded = JSON.parse(readFileSync(`${dir}/manifest.json`, "utf8")) as Record<
+      string,
+      string
+    >;
+    for (const locale of ["en", "ms"] as const) {
+      for (const step of GUIDE_STEPS.slice(1)) {
+        const key = `${step.id}.${locale}`;
+        expect(recorded[key], key).toBe(copy[locale].steps[step.id]);
+        expect(existsSync(`${dir}/${key}.mp3`), key).toBe(true);
+      }
+    }
   });
 });

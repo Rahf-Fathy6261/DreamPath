@@ -13,7 +13,7 @@ import { playEffect, prefersCalm } from "@/features/settings/effects";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { useHydrated } from "@/lib/useHydrated";
 import { useLocale } from "@/lib/useLocale";
-import { speakText, stopSpeaking } from "@/utils/sound";
+import { playRecording, stopSpeaking } from "@/utils/sound";
 
 /** A paused guide picks up once per browser tab, not on every page. */
 const TAB_KEY = "dreampath-guide-tab";
@@ -132,7 +132,7 @@ function GuideStage() {
   // Dreamy reads each line aloud when the student asked for it.
   useEffect(() => {
     if (step === 0 || !readAloud) return;
-    speakText(t.steps[current.id], locale);
+    playRecording(`/audio/dreamy/${current.id}.${locale}.mp3`, t.steps[current.id], locale);
     return () => stopSpeaking();
   }, [step, readAloud, current.id, locale, t]);
 

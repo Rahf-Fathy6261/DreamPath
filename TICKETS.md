@@ -524,7 +524,7 @@
 ### T-38: Dreamy's Site Guide
 
 - **Concern:** In testing, students missed features they had to find on their own (Read Aloud, Hide Dreamy, the practice kinds), and several needed hints. On first sign-in, Dreamy now walks them through the whole site.
-- **Files:** `src/features/guide/**`, `src/content/i18n/sections/{guide,settings}.ts`, `src/components/dreamy/DreamyMascot.tsx`, `src/components/layout/AppShell.tsx`, `src/features/{careers/CareerExplorerView,practice/PracticeHubView,leaderboard/LeaderboardView,profile/ProfileView,settings/SettingsView}.tsx`, `src/features/auth/resetLocalData.ts`, `src/app/globals.css`, `tests/guide.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
+- **Files:** `src/features/guide/**`, `src/content/i18n/sections/{guide,settings}.ts`, `src/components/dreamy/DreamyMascot.tsx`, `src/components/layout/AppShell.tsx`, `src/features/{careers/CareerExplorerView,practice/PracticeHubView,leaderboard/LeaderboardView,profile/ProfileView,settings/SettingsView}.tsx`, `src/features/auth/resetLocalData.ts`, `src/app/globals.css`, `src/utils/sound.ts`, `scripts/record-dreamy-voice.mjs`, `public/audio/dreamy/**`, `tests/{guide,sound}.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
 - **Blocked by:** T-37
 - **Change type:** `new feature`
 - **Acceptance criteria:**
@@ -532,6 +532,7 @@
   - [x] The first step asks whether Dreamy should read aloud; Settings has Replay guide.
   - [x] The page dims, the feature glows, and Dreamy flies beside it with a matching expression; reduce motion turns the movement off.
   - [x] All guide text exists in English and Bahasa Malaysia.
+  - [x] Dreamy speaks with recorded neural voices (Ava in English, Yasmin in Bahasa Malaysia), and a test fails if a line changes without being recorded again.
   - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
 
 ---
