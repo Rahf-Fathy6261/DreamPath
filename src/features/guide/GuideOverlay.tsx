@@ -55,6 +55,8 @@ function GuideStage() {
   const targetIndex = glide.step === step ? glide.index : 0;
   const selector = current.targets[targetIndex];
   const [spot, setSpot] = useState<Box | null>(null);
+  // True while the light follows the student's own scrolling: it then moves at once, not in a glide.
+  const [snap, setSnap] = useState(false);
   const [view, setView] = useState({ w: 1280, h: 800 });
   const [group, setGroup] = useState({ w: 560, h: 260 });
   const groupRef = useRef<HTMLDivElement>(null);
@@ -81,11 +83,16 @@ function GuideStage() {
   }, [step, current.targets.length]);
 
   // Finds the feature (pages can take a moment to draw it), brings it on screen and follows it.
+  // The light glides only once the page has stopped scrolling: chasing a moving target made it wobble.
   useEffect(() => {
     if (!onRoute) return;
     let frame = 0;
     let tries = 0;
     let scrolled = false;
+    let settled = false;
+    let lastTop = Number.NaN;
+    let still = 0;
+    let waits = 0;
     const measure = () => {
       setView({ w: window.innerWidth, h: window.innerHeight });
       const el = selector ? document.querySelector(selector) : null;
@@ -100,6 +107,15 @@ function GuideStage() {
         el.scrollIntoView({ block: "start", behavior: prefersCalm() ? "auto" : "smooth" });
       }
       const b = el.getBoundingClientRect();
+      if (!settled) {
+        still = Math.abs(b.top - lastTop) < 0.5 ? still + 1 : 0;
+        lastTop = b.top;
+        // Three still frames in a row, or about a second at most.
+        if (still < 3 && waits++ < 60) {
+          frame = requestAnimationFrame(measure);
+          return;
+        }
+      }
       // A tall feature is lit only down to where Dreamy stands, so he never covers it. On phones he
       // stands above the bottom menu; on wider screens he is placed under the light.
       const group = groupRef.current?.getBoundingClientRect();
@@ -114,10 +130,13 @@ function GuideStage() {
           : [...el.querySelectorAll("*")].map((c) => c.getBoundingClientRect());
       const end = b.bottom <= limit ? b.bottom : rowBreak(rows, b.width, limit);
       const bottom = Math.max(top + 48, end);
+      setSnap(settled);
+      settled = true;
       setSpot({ x: b.left - PAD, y: top - PAD, w: b.width + PAD * 2, h: bottom - top + PAD * 2 });
     };
     frame = requestAnimationFrame(measure);
     const follow = () => {
+      if (!settled) return; // The page is still scrolling to the feature: the settle loop handles it.
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(measure);
     };
@@ -176,9 +195,10 @@ function GuideStage() {
     pause();
   };
 
-  const place = placeGroup(onRoute ? spot : null, group, view);
+  // While the next page loads, the light and Dreamy wait where they are, then make one move.
+  const place = placeGroup(spot, group, view);
   // Never zero-sized: browsers skip the shadow of an empty box, and the page would not dim.
-  const hole = onRoute && spot ? spot : { x: view.w / 2 - 1, y: view.h / 2 - 1, w: 2, h: 2 };
+  const hole = spot ?? { x: view.w / 2 - 1, y: view.h / 2 - 1, w: 2, h: 2 };
   const { part, index, total } = partProgress(step);
   const isFirst = step === 0;
   const isLast = step === LAST_STEP;
@@ -195,6 +215,7 @@ function GuideStage() {
         className="guide-spot"
         style={{ left: hole.x, top: hole.y, width: hole.w, height: hole.h }}
         data-lit={(onRoute && spot) || undefined}
+        data-snap={snap || undefined}
         aria-hidden="true"
       />
       <div className="guide-vignette" aria-hidden="true" />
@@ -204,6 +225,7 @@ function GuideStage() {
         ref={groupRef}
         className="guide-group fixed left-3 right-3 bottom-24 flex items-end gap-2 sm:right-auto sm:bottom-auto sm:left-0 sm:top-0 sm:w-[540px] sm:gap-3"
         style={{ "--gx": `${place.x}px`, "--gy": `${place.y}px` } as CSSProperties}
+        data-snap={snap || undefined}
       >
         <div ref={dreamyRef} className="guide-dreamy shrink-0 -mb-2" aria-hidden="true">
           <DreamyMascot size="sm" mood={current.mood} isWaving={isFirst || isLast} />
