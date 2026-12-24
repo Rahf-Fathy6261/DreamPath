@@ -36,7 +36,7 @@ export const copy: Record<Locale, LandingCopy> = {
     tierBadge: "Nebula Tier · Form 1–5 (Ages 13–17)",
     heroTitle: "DreamPath",
     heroBody:
-      "An encouraging, gamified career exploration journey tailored for Malaysian secondary students. Experience realistic workplace simulations, test your skills, and plan your SPM subject pathways.",
+      "An encouraging, gamified career exploration journey tailored for Malaysian secondary students. Play realistic workplace scenarios, test your skills, and plan your SPM subject pathways.",
     start: "Start Your Career Adventure",
     demo: "Try Demo Student",
     demoLoading: "Loading Demo...",
@@ -51,7 +51,7 @@ export const copy: Record<Locale, LandingCopy> = {
     },
     practice: {
       badge: "Interactive & Gamified",
-      title: "Interactive Study, 5-Q Quiz & Workplace Simulations",
+      title: "Lessons, 5-question quizzes and workplace scenarios",
       body: "Master concepts with bite-sized lessons, test your understanding through 5-question quizzes with instant feedback, and solve branching workplace dilemmas to earn XP and level up.",
       footer: "Bite-Sized & Rewarding",
     },
@@ -76,7 +76,7 @@ export const copy: Record<Locale, LandingCopy> = {
     tierBadge: "Tahap Nebula · Tingkatan 1–5 (Umur 13–17)",
     heroTitle: "DreamPath",
     heroBody:
-      "Perjalanan penerokaan kerjaya interaktif yang direka khas untuk pelajar sekolah menengah di Malaysia. Alami simulasi tempat kerja realistik, uji kemahiran anda, dan rancang laluan subjek SPM dengan yakin.",
+      "Perjalanan penerokaan kerjaya interaktif yang direka khas untuk pelajar sekolah menengah di Malaysia. Main senario tempat kerja realistik, uji kemahiran anda, dan rancang laluan subjek SPM dengan yakin.",
     start: "Mulakan Pengembaraan Kerjaya",
     demo: "Cuba Sebagai Pelajar Demo",
     demoLoading: "Memuatkan Demo...",
@@ -91,7 +91,7 @@ export const copy: Record<Locale, LandingCopy> = {
     },
     practice: {
       badge: "Interaktif & Gamifikasi",
-      title: "Pelajaran Interaktif, Kuiz 5 Soalan & Simulasi",
+      title: "Pelajaran, kuiz 5 soalan dan senario tempat kerja",
       body: "Kuasai konsep asas dengan pelajaran ringkas, uji ingatan dengan kuiz 5 soalan berserta maklum balas serta-merta, dan selesaikan dilema tempat kerja bercabang untuk kumpul XP.",
       footer: "Ringkas & Menyeronokkan",
     },

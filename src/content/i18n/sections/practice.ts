@@ -35,13 +35,13 @@ export const copy: Record<Locale, PracticeCopy> = {
       hub: "Loading practice modes...",
       study: "Loading study lesson...",
       quiz: "Loading quiz...",
-      scenario: "Loading simulation...",
+      scenario: "Loading scenario...",
     },
     hub: {
       eyebrow: "Interactive Learning Hubs · Nebula Tier",
       title: "Practice Modes & Skill Labs",
       subtitle: (career) =>
-        `Learn the basics, test yourself with 5-question quizzes, or try workplace simulations for ${career}.`,
+        `Learn the basics, test yourself with 5-question quizzes, or play workplace scenarios for ${career}.`,
       levelTitle: (level) => `Level ${level}`,
       totalXp: "Total XP",
       xpToLevel: (xp, level) => `${xp} XP to Level ${level}`,
@@ -52,7 +52,7 @@ export const copy: Record<Locale, PracticeCopy> = {
         kicker: "Theory & Context",
         description: "Read short lessons, explore key terms, and listen with read-aloud.",
         count: (completed, total) => `${completed} / ${total} lessons`,
-        progressLabel: "Study lessons completed",
+        progressLabel: "Lessons completed",
       },
       quiz: {
         badge: "+20–60 XP · 5 questions",
@@ -78,13 +78,13 @@ export const copy: Record<Locale, PracticeCopy> = {
       hub: "Memuatkan mod latihan...",
       study: "Memuatkan nota pelajaran...",
       quiz: "Memuatkan kuiz...",
-      scenario: "Memuatkan simulasi...",
+      scenario: "Memuatkan senario...",
     },
     hub: {
       eyebrow: "Hab Pembelajaran Interaktif · Tahap Nebula",
       title: "Mod Latihan & Makmal Kemahiran",
       subtitle: (career) =>
-        `Pelajari asasnya, uji diri dengan kuiz 5 soalan, atau cuba simulasi tempat kerja untuk ${career}.`,
+        `Pelajari asasnya, uji diri dengan kuiz 5 soalan, atau main senario tempat kerja untuk ${career}.`,
       levelTitle: (level) => `Tahap ${level}`,
       totalXp: "Jumlah XP",
       xpToLevel: (xp, level) => `${xp} XP lagi ke Tahap ${level}`,

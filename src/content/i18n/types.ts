@@ -74,6 +74,7 @@ export interface UiDictionary {
     simulationTitle: string;
     simulationCta: string;
     readAloud: string;
+    noVoice: string;
     stopReading: string;
     markComplete: string;
     completedBadge: string;

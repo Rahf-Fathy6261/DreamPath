@@ -8,6 +8,7 @@ interface DreamyCopy {
   introTip: (nickname: string) => string;
   tips: string[];
   mascotHint: string;
+  hide: { button: string; ask: string; yes: string; no: string };
   mascotAlt: string;
   placeholder: string;
   inputLabel: string;
@@ -68,6 +69,12 @@ export const copy: Record<Locale, DreamyCopy> = {
       "You can drag me anywhere.",
     ],
     mascotHint: "Drag Dreamy, or tap to chat",
+    hide: {
+      button: "Hide Dreamy",
+      ask: "Want me to hide? I'll wait in Settings if you miss me.",
+      yes: "Yes, hide",
+      no: "No, stay",
+    },
     mascotAlt: "Dreamy mascot",
     placeholder: "Ask Dreamy a question...",
     inputLabel: "Your question for Dreamy",
@@ -132,6 +139,12 @@ export const copy: Record<Locale, DreamyCopy> = {
       "Anda boleh seret saya ke mana-mana.",
     ],
     mascotHint: "Seret Dreamy, atau ketik untuk berbual",
+    hide: {
+      button: "Sembunyikan Dreamy",
+      ask: "Nak saya sembunyi? Saya tunggu di Tetapan kalau rindu.",
+      yes: "Ya, sembunyi",
+      no: "Tak, kekal",
+    },
     mascotAlt: "Maskot Dreamy",
     placeholder: "Tanya Dreamy sebarang soalan...",
     inputLabel: "Soalan anda untuk Dreamy",
