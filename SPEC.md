@@ -46,7 +46,7 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 
 ---
 
-## 5. Routes Table (Per `docs/CURRENT-STATE.md`)
+## 5. Routes Table
 
 | Route                      | Status      | Current Gap / Target Work                                                                                                                                                                                                                                           |
 | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -72,8 +72,6 @@ Build a working, maintainable, bilingual (English & Bahasa Malaysia) career expl
 | `/admin`                   | **Done**    | Research team only. One password opens a list of the test accounts P01 to P22 and resets one at a time. English only, not linked from the app, hidden from search engines.                                                                                          |
 | `/api/admin/participants`  | **Done**    | Checks `ADMIN_PASSWORD`, then lists P01 to P22 or replaces one with a blank account. Refuses every other account.                                                                                                                                                   |
 | `/parent`, `/achievements` | **Removed** | Delete routes and remove all parent-lock, screen-time, mock-interview, and achievement dead code.                                                                                                                                                                   |
-
-_(`docs/CURRENT-STATE.md` records the original audit, when no route was Done.)_
 
 ---
 
@@ -248,7 +246,7 @@ Source: Edstellar / JobStreet MY / BNM / MOH / PIKOM 2025–2026. The dataset ci
 
 ## 11. Definition of Done
 
-1. Clean repo (`docs/CURRENT-STATE.md` issues resolved: no `/parent`, `/achievements`, unused scripts, or Next.js security error).
+1. Clean repo (the 28 Nov audit issues resolved: no `/parent`, `/achievements`, unused scripts, or Next.js security error).
 2. Supabase Auth + RLS + seeded dummy data + password-confirmed cascading account deletion working end-to-end.
 3. Core loop (Study → 5-Q Quiz → Multi-node Scenario → XP/Salary/Level → Profile/Leaderboard) works identically for all 10 data-driven careers (`3` core tracks at `>=2/2/2`, aiming `10/10/10`; `7` starter tracks at `>=1/1/1`) in `en` and `ms`.
 4. All game-math, scenario-graph integrity, and Zod/i18n content validation tests pass in Vitest; `tsc --noEmit`, ESLint, Prettier, and `next build` pass in GitHub Actions CI.
