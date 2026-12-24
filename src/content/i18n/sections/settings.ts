@@ -17,6 +17,9 @@ interface SettingsCopy {
   reduceMotionHint: string;
   hideDreamy: string;
   hideDreamyHint: string;
+  replayGuide: string;
+  replayGuideHint: string;
+  replayGuideButton: string;
   dreamyHiddenTitle: string;
   dreamyHiddenHint: string;
   openSettings: string;
@@ -76,6 +79,9 @@ export const copy: Record<Locale, SettingsCopy> = {
     reduceMotionHint: "Fewer animations and moving effects",
     hideDreamy: "Hide Dreamy",
     hideDreamyHint: "Hides the AI chatbot and the mascot",
+    replayGuide: "Dreamy's guide",
+    replayGuideHint: "Take the tour of DreamPath again",
+    replayGuideButton: "Replay",
     dreamyHiddenTitle: "Dreamy is hidden",
     dreamyHiddenHint: "Turn off Hide Dreamy in Settings to chat with Dreamy again.",
     openSettings: "Open Settings",
@@ -136,6 +142,9 @@ export const copy: Record<Locale, SettingsCopy> = {
     reduceMotionHint: "Kurangkan animasi dan kesan bergerak",
     hideDreamy: "Sembunyikan Dreamy",
     hideDreamyHint: "Menyembunyikan chatbot AI dan maskot",
+    replayGuide: "Panduan Dreamy",
+    replayGuideHint: "Ikuti lawatan DreamPath sekali lagi",
+    replayGuideButton: "Main semula",
     dreamyHiddenTitle: "Dreamy disembunyikan",
     dreamyHiddenHint: "Matikan Sembunyikan Dreamy di Tetapan untuk berbual dengan Dreamy semula.",
     openSettings: "Buka Tetapan",

@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/Header";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { AskDreamyOverlay } from "@/components/dreamy/AskDreamyOverlay";
 import { useIsFirstVisit } from "@/features/auth/useIsFirstVisit";
+import { GuideOverlay } from "@/features/guide/GuideOverlay";
+import { useGuideStore } from "@/features/guide/useGuideStore";
 import { applyTheme } from "@/features/settings/theme";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
 import { useHydrated } from "@/lib/useHydrated";
@@ -19,12 +21,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isOnboarding = pathname?.startsWith("/onboarding");
   const locale = useLocale();
   // The landing page has its own top bar, so the home address drops the app frame for it.
-  const isLandingHome = useIsFirstVisit() !== false && pathname === "/";
+  const firstVisit = useIsFirstVisit();
+  const isLandingHome = firstVisit !== false && pathname === "/";
   const reduceMotion = useSettingsStore((state) => state.reduceMotion);
   const theme = useSettingsStore((state) => state.theme);
   // Saved in the browser, so only trusted after hydration; Dreamy stays away until then.
   const hideDreamy = useSettingsStore((state) => state.hideDreamy);
-  const dreamyAllowed = useHydrated() && !hideDreamy;
+  const guiding = useGuideStore((state) => state.status === "running");
+  const dreamyAllowed = useHydrated() && !hideDreamy && !guiding;
 
   // Keeps the page in step with the saved theme, and with the device when "match device" is on.
   useEffect(() => {
@@ -67,6 +71,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {!bare && !isAskDreamy && dreamyAllowed && <AskDreamyOverlay />}
+      {/* Only for students who are in: the landing page and onboarding come first. */}
+      {!bare && !isAskDreamy && firstVisit === false && <GuideOverlay />}
       {!bare && <MobileNav />}
     </div>
   );

@@ -356,27 +356,6 @@ input[type="range"].custom-slider::-moz-range-thumb {
   animation: dreamyPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Resume Builder: print the resume sheet only */
-@media print {
-  body.resume-open * {
-    visibility: hidden;
-  }
-  body.resume-open .resume-print,
-  body.resume-open .resume-print * {
-    visibility: visible;
-  }
-  body.resume-open .resume-print {
-    position: absolute;
-    inset: 0 0 auto 0;
-    border: 0;
-    padding: 0;
-    box-shadow: none;
-    max-width: none;
-    zoom: 1 !important;
-    print-color-adjust: exact;
-  }
-}
-
 /* Settings → Reduce motion */
 html[data-reduce-motion="true"] *,
 html[data-reduce-motion="true"] *::before,
@@ -1356,40 +1335,115 @@ html[data-reduce-motion="true"] *::after {
     --color-backdrop-5: #8e80bd;
     --color-backdrop-6: #f6a9cb;
   }
+}
 
-  /* Resume Builder keeps its own slate and blue design; in the dark theme those shades turn to
-     lavender. The resume sheet itself stays paper white. */
-  html[data-theme="dark"] .resume-ink {
-    --color-white: #463e60;
-    --color-slate-50: #4a4265;
-    --color-slate-100: #524a6f;
-    --color-slate-200: #5d5479;
-    --color-slate-300: #6e6491;
-    --color-slate-400: #a99dc8;
-    --color-slate-500: #c6bcde;
-    --color-slate-600: #d6cdea;
-    --color-slate-700: #e4dcf3;
-    --color-slate-800: #f4effd;
-    --color-slate-900: #faf7ff;
-    --color-blue-100: #6f5ca3;
-    --color-blue-200: #7a6bb0;
-    --color-blue-300: #9d8bd8;
-    --color-blue-400: #b9a6f0;
-    --color-blue-500: #d4c2ff;
-    --color-blue-600: #d4c2ff;
-    --color-blue-800: #e8deff;
-    --color-blue-900: #f1eaff;
+/* Dreamy's site guide: a deep purple dusk over the page, one feature glowing through it */
+:root {
+  --guide-night: #150f2b;
+  --guide-scrim: rgb(21 15 43 / 0.8);
+  --guide-edge: rgb(10 6 26 / 0.55);
+  --guide-halo: #c9b6ff;
+  --guide-ease: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+/* Keeps lit features clear of the sticky header when the guide scrolls to them. */
+[data-guide],
+[data-guide] > li,
+[data-purpose="hero-banner"] {
+  scroll-margin-top: 96px;
+}
+.guide-spot {
+  position: fixed;
+  border-radius: 28px;
+  pointer-events: none;
+  box-shadow: 0 0 0 200vmax var(--guide-scrim);
+  transition:
+    left 0.65s var(--guide-ease),
+    top 0.65s var(--guide-ease),
+    width 0.65s var(--guide-ease),
+    height 0.65s var(--guide-ease);
+  animation: guideDusk 0.5s ease-out both;
+}
+.guide-spot[data-lit]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--guide-halo);
+  box-shadow:
+    0 0 28px 6px color-mix(in oklab, var(--guide-halo) 55%, transparent),
+    inset 0 0 22px color-mix(in oklab, var(--guide-halo) 35%, transparent);
+  animation: guideHalo 2.2s ease-in-out infinite;
+}
+.guide-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 45%, transparent 50%, var(--guide-edge) 100%);
+  animation: guideDusk 0.8s ease-out both;
+}
+@media (min-width: 640px) {
+  .guide-group {
+    transform: translate3d(var(--gx), var(--gy), 0);
+    transition: transform 0.75s var(--guide-ease);
   }
-  html[data-theme="dark"] .resume-paper {
-    --color-white: #ffffff;
-    --color-slate-50: oklch(98.4% 0.003 247.858);
-    --color-slate-200: oklch(92.9% 0.013 255.508);
-    --color-slate-300: oklch(86.9% 0.022 252.894);
-    --color-slate-600: oklch(44.6% 0.043 257.281);
-    --color-slate-800: oklch(27.9% 0.041 260.031);
-    --color-slate-900: oklch(20.8% 0.042 265.755);
-    --color-blue-400: oklch(70.7% 0.165 254.624);
-    --color-blue-900: oklch(37.9% 0.146 265.522);
-    color: var(--color-slate-900);
+}
+.guide-dreamy {
+  animation: guideArrive 0.9s var(--guide-ease) both;
+}
+.guide-dreamy canvas {
+  filter: drop-shadow(0 0 22px color-mix(in oklab, var(--guide-halo) 70%, transparent));
+}
+.guide-tail {
+  position: absolute;
+  left: -7px;
+  bottom: 34px;
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  background: var(--color-surface-container-lowest);
+  border-left: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-hairline);
+}
+.guide-link {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 2px;
+  color: var(--color-inverse-on-surface);
+}
+.guide-link:focus-visible {
+  outline: 2px solid var(--guide-halo);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@keyframes guideDusk {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes guideHalo {
+  50% {
+    opacity: 0.55;
+    scale: 1.015;
+  }
+}
+@keyframes guideArrive {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    translate: -40px 30px;
+    rotate: -12deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-spot,
+  .guide-group {
+    transition: none;
+  }
+  .guide-spot,
+  .guide-spot::after,
+  .guide-vignette,
+  .guide-dreamy {
+    animation: none;
   }
 }

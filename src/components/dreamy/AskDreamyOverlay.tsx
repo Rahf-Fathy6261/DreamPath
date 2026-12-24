@@ -467,8 +467,8 @@ export function AskDreamyOverlay() {
               title={t.hide.button}
               className="absolute -left-1 top-6 z-40 w-11 h-11 flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-none group"
             >
-              <span className="w-8 h-8 rounded-full bg-surface-container-lowest border-2 border-outline text-on-surface shadow-float flex items-center justify-center transition group-hover:border-primary group-hover:text-primary group-focus-visible:ring-2 group-focus-visible:ring-primary">
-                <X className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+              <span className="w-9 h-9 rounded-full bg-surface-container-lowest border border-hairline text-on-surface-variant shadow-card flex items-center justify-center transition-colors group-hover:bg-surface-container-low group-hover:text-on-surface group-focus-visible:ring-2 group-focus-visible:ring-primary">
+                <X className="w-4 h-4" aria-hidden="true" />
               </span>
             </button>
           )}

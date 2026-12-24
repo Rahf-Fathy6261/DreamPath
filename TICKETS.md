@@ -508,6 +508,35 @@
 
 ---
 
+### T-37: Remove the Resume Builder
+
+- **Concern:** T09 and T10 used the resume builder and had two of the three lowest success rates (79% and 80%). The PDF could not be saved on iPad. With the lecturer's agreement on 23 December, it is removed rather than rebuilt.
+- **Files:** `src/app/resume-builder/**`, `src/features/resume/**`, `src/content/resume-personas.ts`, `src/content/i18n/sections/{resume,profile}.ts`, `src/features/profile/ProfileView.tsx`, `src/app/globals.css`, `tests/resume.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
+- **Blocked by:** T-36
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Profile has no "Build My Resume" button and `/resume-builder` no longer exists.
+  - [x] No resume code, copy, styles or made-up personas remain.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
+### T-38: Dreamy's Site Guide
+
+- **Concern:** In testing, students missed features they had to find on their own (Read Aloud, Hide Dreamy, the practice kinds), and several needed hints. On first sign-in, Dreamy now walks them through the whole site.
+- **Files:** `src/features/guide/**`, `src/content/i18n/sections/{guide,settings}.ts`, `src/components/dreamy/DreamyMascot.tsx`, `src/components/layout/AppShell.tsx`, `src/features/{careers/CareerExplorerView,practice/PracticeHubView,leaderboard/LeaderboardView,profile/ProfileView,settings/SettingsView}.tsx`, `src/features/auth/resetLocalData.ts`, `src/app/globals.css`, `src/utils/sound.ts`, `scripts/record-dreamy-voice.mjs`, `public/audio/dreamy/**`, `tests/{guide,sound}.test.ts`, `SPEC.md`, `DESIGN.md`, `TICKETS.md`
+- **Blocked by:** T-37
+- **Change type:** `new feature`
+- **Acceptance criteria:**
+  - [x] The guide starts once per device after onboarding, in 8 steps across 3 parts, and can be skipped or finished later on every step.
+  - [x] The first step asks whether Dreamy should read aloud; Settings has Replay guide.
+  - [x] The page dims, the feature glows, and Dreamy flies beside it with a matching expression; reduce motion turns the movement off.
+  - [x] All guide text exists in English and Bahasa Malaysia.
+  - [x] Dreamy speaks with recorded ElevenLabs voice (Jessica, with a tone cue per step, in both languages), and a test fails if a line changes without being recorded again.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:
