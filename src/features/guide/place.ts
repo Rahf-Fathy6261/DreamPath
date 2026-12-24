@@ -32,14 +32,16 @@ export function placeGroup(
 }
 
 /**
- * Where to end the light on a feature too tall to show whole: the lowest bottom edge of one of its
- * full-width rows that still fits above `limit`, so the light never slices through a line of text.
+ * Where to end the light on a feature too tall to show whole: the lowest bottom edge above `limit`
+ * where the light, with its `pad` of glow below, slices through none of the feature's parts (lines
+ * of text, buttons, cards). Null when there is no such place.
  */
-export function rowBreak(
-  rows: readonly { bottom: number; width: number }[],
-  width: number,
-  limit: number
-): number {
-  const fits = rows.filter((r) => r.width >= width * 0.6 && r.bottom <= limit).map((r) => r.bottom);
-  return fits.length > 0 ? Math.max(...fits) : limit;
+export function cleanCut(
+  parts: readonly { top: number; bottom: number }[],
+  limit: number,
+  pad: number
+): number | null {
+  const slices = (y: number) => parts.some((p) => p.top < y + pad && p.bottom > y + 0.5);
+  const fits = parts.map((p) => p.bottom).filter((y) => y <= limit && !slices(y));
+  return fits.length > 0 ? Math.max(...fits) : null;
 }

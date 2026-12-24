@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { copy } from "@/content/i18n/sections/guide";
-import { placeGroup, rowBreak } from "@/features/guide/place";
+import { cleanCut, placeGroup } from "@/features/guide/place";
 import { GUIDE_STEPS, LAST_STEP, clampStep, partProgress, partStart } from "@/features/guide/steps";
 import { charsSpoken, cueTarget } from "@/features/guide/sync";
 
@@ -80,20 +80,34 @@ describe("Dreamy's recorded voice", () => {
   });
 });
 
-describe("rowBreak", () => {
-  const rows = [
-    { bottom: 120, width: 400 }, // title row
-    { bottom: 180, width: 380 }, // description
-    { bottom: 200, width: 60 }, // a small badge, not a row
-    { bottom: 320, width: 400 }, // progress block, too low
+describe("cleanCut", () => {
+  // Like the career banner: title and subtitle on the left, buttons below; stat cards on the right.
+  const parts = [
+    { top: 100, bottom: 160 }, // title
+    { top: 170, bottom: 200 }, // subtitle
+    { top: 230, bottom: 280 }, // buttons
+    { top: 80, bottom: 180 }, // XP card
+    { top: 190, bottom: 210 }, // salary card
+    { top: 220, bottom: 330 }, // activities card, too low
   ];
 
-  it("ends the light under the last full row that fits", () => {
-    expect(rowBreak(rows, 400, 260)).toBe(180);
+  it("ends the light where it slices nothing, not through the buttons", () => {
+    // The limit (260) falls inside the buttons; the lowest clean edge is under the salary card.
+    expect(cleanCut(parts, 260, 5)).toBe(210);
   });
 
-  it("falls back to the limit when no row fits", () => {
-    expect(rowBreak(rows, 400, 100)).toBe(100);
+  it("leaves room for the glow under the cut", () => {
+    const lines = [
+      { top: 0, bottom: 50 },
+      { top: 55, bottom: 100 },
+    ];
+    // 4px of glow under the first line clears the second; 10px would touch it.
+    expect(cleanCut(lines, 80, 4)).toBe(50);
+    expect(cleanCut(lines, 80, 10)).toBeNull();
+  });
+
+  it("gives up when every edge slices something", () => {
+    expect(cleanCut(parts, 150, 10)).toBeNull();
   });
 });
 
