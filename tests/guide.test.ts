@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { copy } from "@/content/i18n/sections/guide";
 import { placeGroup, rowBreak } from "@/features/guide/place";
 import { GUIDE_STEPS, LAST_STEP, clampStep, partProgress, partStart } from "@/features/guide/steps";
+import { charsSpoken, cueTarget } from "@/features/guide/sync";
 
 describe("Dreamy's guide", () => {
   it("has 8 steps in 3 parts, starting and ending on Home", () => {
@@ -93,5 +94,33 @@ describe("rowBreak", () => {
 
   it("falls back to the limit when no row fits", () => {
     expect(rowBreak(rows, 400, 100)).toBe(100);
+  });
+});
+
+describe("Dreamy's voice sync", () => {
+  const line = "Hi. Go now";
+  it("shows nothing before he speaks and everything once he is done", () => {
+    expect(charsSpoken(line, 0)).toBe(0);
+    expect(charsSpoken(line, 1)).toBe(line.length);
+  });
+  it("holds the text still during the pause after a full stop", () => {
+    // 10 letters plus an 8-letter pause: 18 parts. The pause runs from part 3 to part 11.
+    expect(charsSpoken(line, 4 / 18)).toBe(2);
+    expect(charsSpoken(line, 10 / 18)).toBe(2);
+    expect(charsSpoken(line, 12 / 18)).toBe(4);
+  });
+  it("moves the light on as each cue word is reached, and every cue is in its line", () => {
+    const practice = copy.en.steps.practice;
+    expect(cueTarget(practice, copy.en.cues.practice ?? [], 0)).toBe(0);
+    expect(cueTarget(practice, copy.en.cues.practice ?? [], practice.indexOf("quiz"))).toBe(1);
+    expect(cueTarget(practice, copy.en.cues.practice ?? [], practice.length)).toBe(2);
+    for (const locale of ["en", "ms"] as const) {
+      for (const [id, cues] of Object.entries(copy[locale].cues)) {
+        const step = GUIDE_STEPS.find((s) => s.id === id);
+        expect(cues).toHaveLength((step?.targets.length ?? 0) - 1);
+        for (const cue of cues)
+          expect(copy[locale].steps[id as keyof typeof copy.en.steps]).toContain(cue);
+      }
+    }
   });
 });

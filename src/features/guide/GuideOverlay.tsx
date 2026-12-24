@@ -8,6 +8,7 @@ import { Button } from "@/components/ui";
 import { copy } from "@/content/i18n/sections/guide";
 import { EDGE, GAP, placeGroup, rowBreak, type Box } from "@/features/guide/place";
 import { GUIDE_STEPS, LAST_STEP, partProgress } from "@/features/guide/steps";
+import { charsSpoken, cueTarget } from "@/features/guide/sync";
 import { useGuideStore } from "@/features/guide/useGuideStore";
 import { playEffect, prefersCalm } from "@/features/settings/effects";
 import { useSettingsStore } from "@/features/settings/useSettingsStore";
@@ -50,13 +51,25 @@ function GuideStage() {
   const setSettings = useSettingsStore((state) => state.setSettings);
   const current = GUIDE_STEPS[step];
   const onRoute = pathname === current.route;
+  const line = t.steps[current.id];
+  // The welcome asks whether to read aloud, so it is never read itself.
+  const voiceOn = readAloud && step !== 0;
 
+  // How much of the line Dreamy has said; the typed text and the light follow it.
+  const [said, setSaid] = useState({ step, chars: 0 });
+  const spoken = said.step === step ? said.chars : 0;
   const [glide, setGlide] = useState({ step, index: 0 });
-  const targetIndex = glide.step === step ? glide.index : 0;
+  const targetIndex = voiceOn
+    ? Math.min(cueTarget(line, t.cues[current.id] ?? [], spoken), current.targets.length - 1)
+    : glide.step === step
+      ? glide.index
+      : 0;
   const selector = current.targets[targetIndex];
   const [spot, setSpot] = useState<Box | null>(null);
   // True while the light follows the student's own scrolling: it then moves at once, not in a glide.
   const [snap, setSnap] = useState(false);
+  // The step whose feature is lit: Dreamy starts talking once the light has reached it.
+  const [litStep, setLitStep] = useState(-1);
   const [view, setView] = useState({ w: 1280, h: 800 });
   const [group, setGroup] = useState({ w: 560, h: 260 });
   const groupRef = useRef<HTMLDivElement>(null);
@@ -68,9 +81,9 @@ function GuideStage() {
     if (!onRoute) router.push(current.route);
   }, [onRoute, current.route, router]);
 
-  // The practice step glides the light across the lesson, the quiz and the scenario.
+  // Read silently, the practice step glides the light across the lesson, the quiz and the scenario.
   useEffect(() => {
-    if (current.targets.length < 2) return;
+    if (current.targets.length < 2 || voiceOn) return;
     const timer = window.setInterval(
       () =>
         setGlide((g) => ({
@@ -80,7 +93,7 @@ function GuideStage() {
       2200
     );
     return () => window.clearInterval(timer);
-  }, [step, current.targets.length]);
+  }, [step, current.targets.length, voiceOn]);
 
   // Finds the feature (pages can take a moment to draw it), brings it on screen and follows it.
   // The light glides only once the page has stopped scrolling: chasing a moving target made it wobble.
@@ -98,7 +111,10 @@ function GuideStage() {
       const el = selector ? document.querySelector(selector) : null;
       if (!el) {
         if (selector && tries++ < 120) frame = requestAnimationFrame(measure);
-        else setSpot(null);
+        else {
+          setSpot(null);
+          setLitStep(step);
+        }
         return;
       }
       if (!scrolled) {
@@ -133,6 +149,7 @@ function GuideStage() {
       setSnap(settled);
       settled = true;
       setSpot({ x: b.left - PAD, y: top - PAD, w: b.width + PAD * 2, h: bottom - top + PAD * 2 });
+      setLitStep(step);
     };
     frame = requestAnimationFrame(measure);
     const follow = () => {
@@ -147,7 +164,7 @@ function GuideStage() {
       window.removeEventListener("scroll", follow, true);
       window.removeEventListener("resize", follow);
     };
-  }, [onRoute, selector]);
+  }, [onRoute, selector, step]);
 
   // Dreamy and his bubble are measured as drawn, so they can be placed beside the feature.
   useEffect(() => {
@@ -158,12 +175,21 @@ function GuideStage() {
     return () => observer.disconnect();
   }, []);
 
-  // Dreamy reads each line aloud when the student asked for it.
+  // Dreamy reads each line aloud when the student asked for it, once he has reached the feature.
+  const ready = onRoute && (current.targets.length === 0 || litStep === step);
   useEffect(() => {
-    if (step === 0 || !readAloud) return;
-    playRecording(`/audio/dreamy/${current.id}.${locale}.mp3`, t.steps[current.id], locale);
-    return () => stopSpeaking();
-  }, [step, readAloud, current.id, locale, t]);
+    if (!voiceOn || !ready) return;
+    const progress = playRecording(`/audio/dreamy/${current.id}.${locale}.mp3`, line, locale);
+    let frame = requestAnimationFrame(function follow() {
+      const chars = charsSpoken(line, progress());
+      setSaid((s) => (s.step === step && s.chars === chars ? s : { step, chars }));
+      if (chars < line.length) frame = requestAnimationFrame(follow);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      stopSpeaking();
+    };
+  }, [voiceOn, ready, step, current.id, locale, line]);
 
   // Sparkles and a chime when the guide is finished.
   useEffect(() => {
@@ -238,7 +264,7 @@ function GuideStage() {
           >
             <span aria-hidden="true" className="guide-tail" />
             <p className="text-[11px] font-bold text-primary mb-1">{t.parts[part]}</p>
-            <Typed text={t.steps[current.id]} />
+            <Typed text={line} shown={voiceOn ? spoken : undefined} />
             {isFirst && (
               <>
                 <p className="mt-3 text-sm font-semibold text-on-surface">{t.readAsk}</p>
@@ -300,14 +326,18 @@ function GuideStage() {
   );
 }
 
-/** Types Dreamy's line out; the hidden rest keeps the bubble its final size from the start. */
-function Typed({ text }: { text: string }) {
-  const [shown, setShown] = useState(() => (prefersCalm() ? text.length : 0));
+/**
+ * Types Dreamy's line out, at his speaking pace when `shown` comes from his voice. The hidden rest
+ * keeps the bubble its final size from the start.
+ */
+function Typed({ text, shown: voiced }: { text: string; shown?: number }) {
+  const [typed, setTyped] = useState(() => (prefersCalm() ? text.length : 0));
+  const shown = voiced === undefined || prefersCalm() ? typed : voiced;
   useEffect(() => {
-    if (shown >= text.length) return;
-    const timer = window.setTimeout(() => setShown((n) => n + 2), 18);
+    if (voiced !== undefined || typed >= text.length) return;
+    const timer = window.setTimeout(() => setTyped((n) => n + 2), 18);
     return () => window.clearTimeout(timer);
-  }, [shown, text.length]);
+  }, [voiced, typed, text.length]);
   return (
     <p className="text-base leading-snug font-semibold">
       <span className="sr-only">{text}</span>

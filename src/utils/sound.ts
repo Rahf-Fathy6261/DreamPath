@@ -53,14 +53,30 @@ export function speakText(text: string, locale: "en" | "ms" = "en"): boolean {
 
 let recording: HTMLAudioElement | null = null;
 
-/** Plays a recorded line; if the file is missing or the browser blocks it, the device's voice reads the text. */
-export function playRecording(src: string, text: string, locale: "en" | "ms" = "en") {
+/** About how long the device's voice takes per letter at the rate speakText uses. */
+const SPEECH_MS_PER_CHAR = 75;
+
+/**
+ * Plays a recorded line; if the file is missing or the browser blocks it, the device's voice reads
+ * the text. Returns how far through the line the voice is (0 to 1), so text can keep pace with it.
+ */
+export function playRecording(src: string, text: string, locale: "en" | "ms" = "en"): () => number {
   stopSpeaking();
   const line = new Audio(src);
   recording = line;
+  let spokenFrom = 0;
+  let silent = false;
   line.play().catch(() => {
-    if (recording === line) speakText(text, locale);
+    if (recording !== line) return;
+    if (speakText(text, locale)) spokenFrom = performance.now();
+    else silent = true;
   });
+  return () => {
+    if (silent) return 1;
+    // shortcut: the device voice gives no reliable progress, so its pace is estimated.
+    if (spokenFrom) return (performance.now() - spokenFrom) / (text.length * SPEECH_MS_PER_CHAR);
+    return line.duration > 0 ? line.currentTime / line.duration : 0;
+  };
 }
 
 export function stopSpeaking() {

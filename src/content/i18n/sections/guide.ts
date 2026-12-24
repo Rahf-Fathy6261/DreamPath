@@ -5,6 +5,8 @@ interface GuideCopy {
   label: string;
   parts: [string, string, string];
   steps: Record<GuideStepId, string>;
+  /** Words in a step's line that move the light on to its next feature, said in order. */
+  cues: Partial<Record<GuideStepId, string[]>>;
   readAsk: string;
   readYes: string;
   readNo: string;
@@ -37,6 +39,7 @@ export const copy: Record<Locale, GuideCopy> = {
         "Read aloud, dark mode, less motion: it's all here. And if you don't want me on the page? Hide me! I won't take it personally. Much.",
       finish: "You're all set! Stuck anywhere? Just tap me and ask.",
     },
+    cues: { practice: ["quiz", "scenario"], settings: ["Hide me"] },
     readAsk: "Want me to read things out loud?",
     readYes: "Yes, read to me",
     readNo: "No, I'll read",
@@ -67,6 +70,7 @@ export const copy: Record<Locale, GuideCopy> = {
         "Bacaan kuat, mod gelap, kurang gerakan: semua ada di sini. Kalau tak nak saya di skrin? Sembunyikan saya! Saya tak kecil hati. Sikit je.",
       finish: "Semua dah siap! Tersekat di mana-mana? Ketik saya dan tanya.",
     },
+    cues: { practice: ["kuiz", "senario"], settings: ["Sembunyikan"] },
     readAsk: "Nak saya bacakan dengan kuat?",
     readYes: "Ya, bacakan",
     readNo: "Tak, saya baca sendiri",
