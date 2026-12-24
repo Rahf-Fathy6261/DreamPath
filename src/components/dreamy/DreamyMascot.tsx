@@ -503,6 +503,8 @@ export function DreamyMascot({
             animId = requestAnimationFrame(renderFrame);
             const elapsed = now - lastDraw;
             if (document.hidden || elapsed < FRAME_MS - 1) return;
+            // Behind a full-screen game nobody sees this Dreamy, so it draws nothing.
+            if (document.querySelector("dialog[open]") && !canvas.closest("dialog")) return;
             // Even pace on 75 or 144 Hz screens too; a frame up to 1 ms early restarts the count.
             lastDraw = now - (Math.max(0, elapsed - FRAME_MS) % FRAME_MS);
 
