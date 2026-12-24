@@ -1,5 +1,7 @@
 # DreamPath
 
+> Group project for WIA2010 Human Computer Interaction, Universiti Malaya. My part: built the **Ask Dreamy** chatbot and designed the **leaderboard** page. Main code by Wong Yik Sheng.
+
 A bilingual (English and Bahasa Malaysia) career exploration web app for Malaysian secondary school students aged 13 to 17. Students take a short personality and subject quiz, get matched to one of 10 high-demand Malaysian careers, and then practise for it through lessons, quizzes and branching workplace scenarios. XP, a virtual salary and a leaderboard show their progress, and Dreamy, a 3D mascot, guides them and answers questions.
 
 **Live site:** https://dream-path-lime.vercel.app. Press **Try Demo Student** on the first page to look around without making an account.
