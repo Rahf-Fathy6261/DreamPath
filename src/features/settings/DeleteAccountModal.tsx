@@ -19,6 +19,7 @@ type ErrorKey = keyof (typeof settingsCopy)["en"]["deleteModal"]["errors"];
 const STATUS_ERRORS: Record<number, ErrorKey> = {
   400: "badRequest",
   401: "unauthorized",
+  403: "sharedAccount",
   503: "unavailable",
 };
 
