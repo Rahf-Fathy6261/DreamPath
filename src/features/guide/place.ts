@@ -30,3 +30,16 @@ export function placeGroup(
   // Nowhere free: the bottom corner, over the feature's least important end.
   return { x: view.w - size.w - EDGE, y: view.h - size.h - EDGE };
 }
+
+/**
+ * Where to end the light on a feature too tall to show whole: the lowest bottom edge of one of its
+ * full-width rows that still fits above `limit`, so the light never slices through a line of text.
+ */
+export function rowBreak(
+  rows: readonly { bottom: number; width: number }[],
+  width: number,
+  limit: number
+): number {
+  const fits = rows.filter((r) => r.width >= width * 0.6 && r.bottom <= limit).map((r) => r.bottom);
+  return fits.length > 0 ? Math.max(...fits) : limit;
+}

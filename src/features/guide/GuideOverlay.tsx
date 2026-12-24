@@ -6,7 +6,7 @@ import { DreamyMascot } from "@/components/dreamy/DreamyMascot";
 import { PopBurst } from "@/components/dreamy/PopBurst";
 import { Button } from "@/components/ui";
 import { copy } from "@/content/i18n/sections/guide";
-import { EDGE, GAP, placeGroup, type Box } from "@/features/guide/place";
+import { EDGE, GAP, placeGroup, rowBreak, type Box } from "@/features/guide/place";
 import { GUIDE_STEPS, LAST_STEP, partProgress } from "@/features/guide/steps";
 import { useGuideStore } from "@/features/guide/useGuideStore";
 import { playEffect, prefersCalm } from "@/features/settings/effects";
@@ -100,10 +100,20 @@ function GuideStage() {
         el.scrollIntoView({ block: "start", behavior: prefersCalm() ? "auto" : "smooth" });
       }
       const b = el.getBoundingClientRect();
-      // A tall feature is lit only down to where Dreamy stands, so he never covers it.
-      const reserve = (groupRef.current?.offsetHeight ?? 260) + GAP + EDGE;
+      // A tall feature is lit only down to where Dreamy stands, so he never covers it. On phones he
+      // stands above the bottom menu; on wider screens he is placed under the light.
+      const group = groupRef.current?.getBoundingClientRect();
+      const limit =
+        window.innerWidth < 640 && group
+          ? group.top - GAP - PAD
+          : window.innerHeight - EDGE - (group?.height ?? 260) - GAP - PAD;
       const top = Math.max(b.top, EDGE + PAD);
-      const bottom = Math.max(top + 48, Math.min(b.bottom, window.innerHeight - PAD - reserve));
+      const rows =
+        b.bottom <= limit
+          ? []
+          : [...el.querySelectorAll("*")].map((c) => c.getBoundingClientRect());
+      const end = b.bottom <= limit ? b.bottom : rowBreak(rows, b.width, limit);
+      const bottom = Math.max(top + 48, end);
       setSpot({ x: b.left - PAD, y: top - PAD, w: b.width + PAD * 2, h: bottom - top + PAD * 2 });
     };
     frame = requestAnimationFrame(measure);

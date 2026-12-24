@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { copy } from "@/content/i18n/sections/guide";
-import { placeGroup } from "@/features/guide/place";
+import { placeGroup, rowBreak } from "@/features/guide/place";
 import { GUIDE_STEPS, LAST_STEP, clampStep, partProgress, partStart } from "@/features/guide/steps";
 
 describe("Dreamy's guide", () => {
@@ -76,5 +76,22 @@ describe("Dreamy's recorded voice", () => {
         expect(existsSync(`${dir}/${key}.mp3`), key).toBe(true);
       }
     }
+  });
+});
+
+describe("rowBreak", () => {
+  const rows = [
+    { bottom: 120, width: 400 }, // title row
+    { bottom: 180, width: 380 }, // description
+    { bottom: 200, width: 60 }, // a small badge, not a row
+    { bottom: 320, width: 400 }, // progress block, too low
+  ];
+
+  it("ends the light under the last full row that fits", () => {
+    expect(rowBreak(rows, 400, 260)).toBe(180);
+  });
+
+  it("falls back to the limit when no row fits", () => {
+    expect(rowBreak(rows, 400, 100)).toBe(100);
   });
 });
