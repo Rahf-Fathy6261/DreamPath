@@ -9,7 +9,7 @@ import { DreamyAvatar } from "@/components/dreamy/DreamyAvatar";
 import { useLocale } from "@/lib/useLocale";
 
 export interface DreamyMascotProps {
-  mood?: "idle" | "listening" | "happy" | "thinking" | "surprised";
+  mood?: "idle" | "listening" | "happy" | "thinking" | "surprised" | "wink";
   isDragging?: boolean;
   isWaving?: boolean;
   tiltDeg?: number;
@@ -429,6 +429,8 @@ export function DreamyMascot({
             happy: { arc: 1, smile: 1.15 },
             thinking: { dot: 1, flat: 1 },
             surprised: { ring: 1, o: 1 },
+            // One eye shuts, like a blink that stays.
+            wink: { open: 1, smile: 1.15 },
           };
 
           // ---------------------------------------------------------------- blinking timer
@@ -591,14 +593,14 @@ export function DreamyMascot({
             // Face parts interpolation & eye blinking
             const want = MOODS[activeMood] || MOODS.idle;
             for (const key in parts) {
-              for (const p of parts[key]) {
+              parts[key].forEach((p, i) => {
                 p.k = lerp(p.k, want[key] || 0, k * 2.4);
                 p.mesh.visible = p.k > 0.03;
                 p.mesh.scale.copy(p.base).multiplyScalar(p.k);
-                if (key === "open" && isBlinking) {
+                if (key === "open" && (isBlinking || (activeMood === "wink" && i === 0))) {
                   p.mesh.scale.y *= 0.12;
                 }
-              }
+              });
             }
 
             // Eye glow intensity reacts to blinking and mood

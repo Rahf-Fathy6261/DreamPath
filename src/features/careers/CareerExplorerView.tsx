@@ -33,7 +33,7 @@ function CareerExplorerViewContent() {
       <PageHeader title={dict.careers.pageTitle} subtitle={dict.careers.pageSubtitle} />
       <p className="text-xs text-on-surface-variant -mt-3">{t.listHint}</p>
 
-      <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <ul data-guide="careers" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {careers.map((career) => {
           const info = career.i18n[locale];
           const isActive = career.id === activeId;

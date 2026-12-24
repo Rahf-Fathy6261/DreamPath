@@ -301,6 +301,12 @@ space-2xl:  3.0rem  (48px)  •  Hero section vertical breathing room
   - User bubbles: `bg-[#CFE2FA] text-[#1E3A8A] font-medium px-4 py-2.5 rounded-2xl rounded-tr-xs text-sm shadow-xs`.
   - AI responses: pure white (`#FFFFFF`) `rounded-2xl` cards with `border border-[#E8E5DC]`.
 
+### 8.6 Dreamy's Site Guide
+
+- **Dusk:** the page dims under `--guide-scrim` (deep purple at 80%) with a `--guide-edge` vignette. The feature being explained stays lit inside a rounded spotlight with a `--guide-halo` light-purple ring that slowly pulses.
+- **Dreamy and his bubble:** Dreamy stays full size and glows. His white bubble's tail points at him; the bubble holds his words only. Buttons, progress dots, "Finish later" and "Skip guide" sit in a row below the bubble.
+- **Motion:** the spotlight and Dreamy spring between features (0.65 to 0.75 s, `--guide-ease`), the bubble pops in and the words type out. Only transform, opacity and the spotlight box move. With reduce motion on, everything jumps into place and the words appear at once.
+
 ---
 
 ## 9. Developer Rules & Implementation Checklist
