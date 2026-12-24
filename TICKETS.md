@@ -532,7 +532,7 @@
   - [x] The first step asks whether Dreamy should read aloud; Settings has Replay guide.
   - [x] The page dims, the feature glows, and Dreamy flies beside it with a matching expression; reduce motion turns the movement off.
   - [x] All guide text exists in English and Bahasa Malaysia.
-  - [x] Dreamy speaks with recorded neural voices (Ava in English, Yasmin in Bahasa Malaysia), and a test fails if a line changes without being recorded again.
+  - [x] Dreamy speaks with recorded ElevenLabs voice (Jessica, with a tone cue per step, in both languages), and a test fails if a line changes without being recorded again.
   - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
 
 ---

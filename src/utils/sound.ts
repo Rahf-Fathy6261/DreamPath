@@ -10,7 +10,7 @@ const VOICE_TIERS = {
 /** Edge's neural, Chrome's Google, and Apple's Enhanced and Premium voices sound like people. */
 const HUMAN = /natural|neural|online|google|premium|enhanced/i;
 /** Dreamy's voice in both languages, so he sounds like one character (docs/research). */
-const DREAMY = /\b(ava|yasmin)\b/i;
+const DREAMY = /\b(emma|yasmin)\b/i;
 
 /** The device's best voice for the language, or null when it has none. */
 export function pickVoice<V extends { lang: string; name?: string }>(

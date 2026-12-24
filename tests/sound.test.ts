@@ -26,10 +26,10 @@ describe("pickVoice prefers voices that sound human", () => {
   it("takes a natural voice over a robotic one of the same language", () => {
     const list = named(
       ["Microsoft David - English (United States)", "en-US"],
-      ["Microsoft Ava Online (Natural) - English (United States)", "en-US"],
+      ["Microsoft Emma Online (Natural) - English (United States)", "en-US"],
       ["Microsoft Zira - English (United States)", "en-US"]
     );
-    expect(pickVoice(list, "en")?.name).toContain("Ava Online");
+    expect(pickVoice(list, "en")?.name).toContain("Emma Online");
   });
 
   it("takes any natural English voice over a robotic Malaysian English one", () => {
@@ -48,7 +48,7 @@ describe("pickVoice prefers voices that sound human", () => {
     expect(pickVoice(list, "ms")?.lang).toBe("ms-MY");
   });
 
-  it("prefers Dreamy's own voices, Ava and Yasmin, among natural ones", () => {
+  it("prefers Dreamy's own voices, Emma and Yasmin, among natural ones", () => {
     const list = named(
       ["Microsoft Osman Online (Natural) - Malay (Malaysia)", "ms-MY"],
       ["Microsoft Yasmin Online (Natural) - Malay (Malaysia)", "ms-MY"]
