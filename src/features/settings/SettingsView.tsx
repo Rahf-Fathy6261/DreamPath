@@ -1,11 +1,13 @@
 "use client";
 
 import React from "react";
-import { Bot, Compass, Globe, Music, Palette, Volume2, Wind } from "lucide-react";
+import { Bot, Compass, Globe, Music, Palette, Sparkles, Volume2, Wind } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { Badge, Button, Card, PageHeader } from "@/components/ui";
 import { copy as settingsCopy } from "@/content/i18n/sections/settings";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
+import { useGuideStore } from "@/features/guide/useGuideStore";
 import { useProfileStore } from "@/features/profile/useProfileStore";
 import { useProgressionStore } from "@/features/progression/useProgressionStore";
 import { AccountCard } from "@/features/settings/AccountCard";
@@ -22,6 +24,7 @@ export function SettingsView() {
 
 function SettingsViewContent() {
   const locale = useLocale();
+  const router = useRouter();
   const t = settingsCopy[locale];
   const shared = sharedCopy[locale];
   const currentLevel = useProgressionStore((state) => state.profile.currentLevel);
@@ -53,7 +56,7 @@ function SettingsViewContent() {
         </div>
       </Card>
 
-      <Card className="space-y-3">
+      <Card className="space-y-3" data-guide="settings">
         <h2 className="text-base font-bold text-on-surface">{t.accessibilityTitle}</h2>
 
         <div className="divide-y divide-hairline">
@@ -96,13 +99,32 @@ function SettingsViewContent() {
               onChange={(checked) => setSettings({ reduceMotion: checked })}
             />
           </SettingRow>
-          <SettingRow Icon={Bot} tone="primary" label={t.hideDreamy} hint={t.hideDreamyHint}>
-            <Switch
-              label={t.hideDreamy}
-              checked={hideDreamy}
-              onChange={(checked) => setSettings({ hideDreamy: checked })}
-            />
-          </SettingRow>
+          {/* Dreamy's own rows, lit together by his guide. */}
+          <div data-guide="settings-dreamy" className="divide-y divide-hairline">
+            <SettingRow Icon={Bot} tone="primary" label={t.hideDreamy} hint={t.hideDreamyHint}>
+              <Switch
+                label={t.hideDreamy}
+                checked={hideDreamy}
+                onChange={(checked) => setSettings({ hideDreamy: checked })}
+              />
+            </SettingRow>
+            <SettingRow
+              Icon={Sparkles}
+              tone="secondary"
+              label={t.replayGuide}
+              hint={t.replayGuideHint}
+            >
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  useGuideStore.getState().start();
+                  router.push("/");
+                }}
+              >
+                {t.replayGuideButton}
+              </Button>
+            </SettingRow>
+          </div>
         </div>
       </Card>
 

@@ -19,3 +19,40 @@ describe("pickVoice", () => {
     expect(pickVoice([], "en")).toBeNull();
   });
 });
+
+describe("pickVoice prefers voices that sound human", () => {
+  const named = (...list: [string, string][]) => list.map(([name, lang]) => ({ name, lang }));
+
+  it("takes a natural voice over a robotic one of the same language", () => {
+    const list = named(
+      ["Microsoft David - English (United States)", "en-US"],
+      ["Microsoft Emma Online (Natural) - English (United States)", "en-US"],
+      ["Microsoft Zira - English (United States)", "en-US"]
+    );
+    expect(pickVoice(list, "en")?.name).toContain("Emma Online");
+  });
+
+  it("takes any natural English voice over a robotic Malaysian English one", () => {
+    const list = named(
+      ["Microsoft Rizwan - English (Malaysia)", "en-MY"],
+      ["Google UK English Female", "en-GB"]
+    );
+    expect(pickVoice(list, "en")?.name).toBe("Google UK English Female");
+  });
+
+  it("keeps Malay over a natural Indonesian voice", () => {
+    const list = named(
+      ["Microsoft Gadis Online (Natural) - Indonesian", "id-ID"],
+      ["Microsoft Malay", "ms-MY"]
+    );
+    expect(pickVoice(list, "ms")?.lang).toBe("ms-MY");
+  });
+
+  it("prefers Dreamy's own voices, Emma and Yasmin, among natural ones", () => {
+    const list = named(
+      ["Microsoft Osman Online (Natural) - Malay (Malaysia)", "ms-MY"],
+      ["Microsoft Yasmin Online (Natural) - Malay (Malaysia)", "ms-MY"]
+    );
+    expect(pickVoice(list, "ms")?.name).toContain("Yasmin");
+  });
+});

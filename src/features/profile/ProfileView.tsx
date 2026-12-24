@@ -151,7 +151,7 @@ function ProfileViewContent() {
       </section>
 
       {/* Skills Breakdown */}
-      <Card className="space-y-5">
+      <Card className="space-y-5" data-guide="skills">
         <div>
           <h2 className="text-lg font-bold text-on-surface">{t.skillsTitle}</h2>
           <p className="text-xs text-on-surface-variant mt-0.5">{t.skillsHint}</p>
