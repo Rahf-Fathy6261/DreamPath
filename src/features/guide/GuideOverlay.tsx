@@ -6,7 +6,7 @@ import { DreamyMascot } from "@/components/dreamy/DreamyMascot";
 import { PopBurst } from "@/components/dreamy/PopBurst";
 import { Button } from "@/components/ui";
 import { copy } from "@/content/i18n/sections/guide";
-import { EDGE, GAP, placeGroup, rowBreak, type Box } from "@/features/guide/place";
+import { EDGE, GAP, cleanCut, placeGroup, type Box } from "@/features/guide/place";
 import { GUIDE_STEPS, LAST_STEP, partProgress } from "@/features/guide/steps";
 import { charsSpoken, cueTarget } from "@/features/guide/sync";
 import { useGuideStore } from "@/features/guide/useGuideStore";
@@ -20,6 +20,8 @@ import { playRecording, stopSpeaking } from "@/utils/sound";
 const TAB_KEY = "dreampath-guide-tab";
 /** Room around the lit feature, so the halo does not touch it. */
 const PAD = 10;
+/** The tallest box treated as one part of a feature (a card, a button, a line of text). */
+const PART = 140;
 
 /**
  * Dreamy walks a new student through the whole site, one feature at a time: the page dims, the
@@ -140,11 +142,26 @@ function GuideStage() {
           ? group.top - GAP - PAD
           : window.innerHeight - EDGE - (group?.height ?? 260) - GAP - PAD;
       const top = Math.max(b.top, EDGE + PAD);
-      const rows =
+      // The parts the light must not slice: anything up to card size. Taller boxes are columns and
+      // backgrounds, which a cut has to cross.
+      const parts =
         b.bottom <= limit
           ? []
-          : [...el.querySelectorAll("*")].map((c) => c.getBoundingClientRect());
-      const end = b.bottom <= limit ? b.bottom : rowBreak(rows, b.width, limit);
+          : [...el.querySelectorAll("*")]
+              .map((c) => c.getBoundingClientRect())
+              .filter((r) => r.height > 0 && r.height <= PART);
+      // Cut the light only where it slices nothing and still shows most of the feature. Otherwise,
+      // on wider screens, light all of it: Dreamy then stands in the bottom corner (placeGroup). On
+      // phones he cannot move, so the light stops above him.
+      const cut = b.bottom <= limit ? null : cleanCut(parts, limit, PAD);
+      const end =
+        b.bottom <= limit
+          ? b.bottom
+          : cut !== null && cut - top >= (b.bottom - top) / 2
+            ? cut
+            : window.innerWidth < 640
+              ? limit
+              : Math.min(b.bottom, window.innerHeight - EDGE - PAD);
       const bottom = Math.max(top + 48, end);
       setSnap(settled);
       settled = true;
@@ -249,7 +266,7 @@ function GuideStage() {
 
       <div
         ref={groupRef}
-        className="guide-group fixed left-3 right-3 bottom-24 flex items-end gap-2 sm:right-auto sm:bottom-auto sm:left-0 sm:top-0 sm:w-[540px] sm:gap-3"
+        className="guide-group fixed left-3 right-3 bottom-24 flex items-end gap-2 sm:right-auto sm:bottom-auto sm:left-0 sm:top-0 sm:w-[600px] sm:gap-3"
         style={{ "--gx": `${place.x}px`, "--gy": `${place.y}px` } as CSSProperties}
         data-snap={snap || undefined}
       >
@@ -273,52 +290,56 @@ function GuideStage() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {isFirst ? (
-              <>
-                <Button variant="secondary" onClick={() => chooseVoice(false)}>
-                  {t.readNo}
-                </Button>
-                <Button onClick={() => chooseVoice(true)} autoFocus>
-                  {t.readYes}
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button variant="secondary" onClick={() => move(step - 1)}>
-                  {t.back}
-                </Button>
-                <Button onClick={() => (isLast ? end() : move(step + 1))} autoFocus key={step}>
-                  {isLast ? t.done : t.next}
-                </Button>
-              </>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-3 px-1 text-xs font-semibold whitespace-nowrap text-inverse-on-surface">
-            <span className="flex items-center gap-2">
-              <span className="flex gap-1" aria-hidden="true">
-                {Array.from({ length: total }, (_, n) => (
-                  <span
-                    key={n}
-                    className={`h-1.5 rounded-full transition-all ${n === index ? "w-5 bg-inverse-on-surface" : "w-1.5 bg-inverse-on-surface/40"}`}
-                  />
-                ))}
-              </span>
-              <span>{t.progress(index + 1, total)}</span>
-            </span>
-            <span className="flex gap-3">
-              {!isLast && (
+          {/* One row under the bubble: Back and Next on the right, progress on the left. Wraps on
+              narrow screens with the buttons on top. Saves a row, so tall features fit above it. */}
+          <div className="flex flex-row-reverse flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <div className="flex items-center gap-2">
+              {isFirst ? (
                 <>
-                  <button type="button" onClick={later} className="guide-link">
-                    {t.later}
-                  </button>
-                  <button type="button" onClick={end} className="guide-link">
-                    {t.skip}
-                  </button>
+                  <Button variant="secondary" onClick={() => chooseVoice(false)}>
+                    {t.readNo}
+                  </Button>
+                  <Button onClick={() => chooseVoice(true)} autoFocus>
+                    {t.readYes}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="secondary" onClick={() => move(step - 1)}>
+                    {t.back}
+                  </Button>
+                  <Button onClick={() => (isLast ? end() : move(step + 1))} autoFocus key={step}>
+                    {isLast ? t.done : t.next}
+                  </Button>
                 </>
               )}
-            </span>
+            </div>
+
+            <div className="flex items-center gap-3 px-1 text-xs font-semibold whitespace-nowrap text-inverse-on-surface">
+              <span className="flex items-center gap-2">
+                <span className="flex gap-1" aria-hidden="true">
+                  {Array.from({ length: total }, (_, n) => (
+                    <span
+                      key={n}
+                      className={`h-1.5 rounded-full transition-all ${n === index ? "w-5 bg-inverse-on-surface" : "w-1.5 bg-inverse-on-surface/40"}`}
+                    />
+                  ))}
+                </span>
+                <span>{t.progress(index + 1, total)}</span>
+              </span>
+              <span className="flex gap-3">
+                {!isLast && (
+                  <>
+                    <button type="button" onClick={later} className="guide-link">
+                      {t.later}
+                    </button>
+                    <button type="button" onClick={end} className="guide-link">
+                      {t.skip}
+                    </button>
+                  </>
+                )}
+              </span>
+            </div>
           </div>
         </div>
       </div>
