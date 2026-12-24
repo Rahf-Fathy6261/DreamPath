@@ -1,17 +1,38 @@
-// Safe Speech Synthesis with browser support check
-export function speakText(text: string, locale: "en" | "ms" = "en") {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    return;
+/** Languages to try, best first. Indonesian is close enough to read Malay when no Malay voice exists. */
+const VOICE_LANGS = { en: ["en-my", "en-gb", "en-us", "en"], ms: ["ms-my", "ms", "id"] } as const;
+
+/** The device's best voice for the language, or null when it has none. */
+export function pickVoice<V extends { lang: string }>(
+  voices: readonly V[],
+  locale: "en" | "ms"
+): V | null {
+  const lang = (v: V) => v.lang.toLowerCase().replace("_", "-");
+  for (const want of VOICE_LANGS[locale]) {
+    const hit = voices.find((v) => lang(v) === want || lang(v).startsWith(`${want}-`));
+    if (hit) return hit;
   }
+  return null;
+}
+
+/** Speaks the text. Returns false when this device cannot speak this language, so callers can say so. */
+export function speakText(text: string, locale: "en" | "ms" = "en"): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  const speech = window.speechSynthesis;
+  const voices = speech.getVoices();
+  const voice = pickVoice(voices, locale);
+  // Some browsers list voices only after a moment; until then the browser's default voice is used.
+  if (voices.length > 0 && !voice) return false;
   try {
-    window.speechSynthesis.cancel(); // Stop prior audio
+    speech.cancel(); // Stop prior audio
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = locale === "ms" ? "ms-MY" : "en-MY";
+    utterance.lang = voice?.lang ?? (locale === "ms" ? "ms-MY" : "en-MY");
+    if (voice) utterance.voice = voice;
     utterance.rate = 0.95; // Gentle pace for students
     utterance.pitch = 1.05;
-    window.speechSynthesis.speak(utterance);
+    speech.speak(utterance);
+    return true;
   } catch {
-    // Ignore audio permission or browser restriction errors gracefully
+    return false;
   }
 }
 

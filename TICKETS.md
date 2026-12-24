@@ -494,6 +494,20 @@
 
 ---
 
+### T-36: Fixes From the Usability Test (Labels, Read Aloud, Hide Dreamy)
+
+- **Concern:** In testing, P01 took "Study" for the quiz (T04), students looked for a "workplace scenario" the app called "Simulation" (T08), Read Aloud stayed silent on P01's device, and evaluators saw Dreamy get in the way with no quick way to hide him.
+- **Files:** `src/content/i18n/**`, `src/features/practice/ReadAloudButton.tsx`, `src/utils/sound.ts`, `src/components/dreamy/AskDreamyOverlay.tsx`, `tests/sound.test.ts`, `SPEC.md`, `TICKETS.md`
+- **Blocked by:** T-35
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Practice, Home cards, notifications and the landing page say "Read a lesson", "Take the quiz" and "Workplace scenario" (`ms`: "Baca pelajaran", "Jawab kuiz", "Senario tempat kerja").
+  - [x] Read Aloud picks a voice the device has, is a larger filled button, and shows a message when the device cannot speak.
+  - [x] Dreamy's ✕ asks "Want me to hide?" with "No, stay" and "Yes, hide" below the bubble; only "Yes" turns on Hide Dreamy.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:

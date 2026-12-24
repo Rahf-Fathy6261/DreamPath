@@ -34,7 +34,7 @@ export const copy: Record<Locale, NotificationsCopy> = {
     readBadge: "Read",
     categories: {
       learn: "Lessons & Quizzes",
-      scenario: "Simulations",
+      scenario: "Workplace scenarios",
       progress: "Progress",
     },
     markAllRead: "Mark all as read",
@@ -42,7 +42,7 @@ export const copy: Record<Locale, NotificationsCopy> = {
     emptyUnread: "You have read everything.",
     kinds: {
       lesson: {
-        label: "Study",
+        label: "Lesson",
         title: (name) => `Next lesson: ${name}`,
         body: "Read it to earn 30 XP.",
         action: "Open lesson",
@@ -54,7 +54,7 @@ export const copy: Record<Locale, NotificationsCopy> = {
         action: "Start quiz",
       },
       scenario: {
-        label: "Simulation",
+        label: "Workplace scenario",
         title: (name) => `Try this scenario: ${name}`,
         body: "Make decisions in a workplace situation and see what happens.",
         action: "Start scenario",
@@ -88,7 +88,7 @@ export const copy: Record<Locale, NotificationsCopy> = {
     readBadge: "Sudah dibaca",
     categories: {
       learn: "Pelajaran & Kuiz",
-      scenario: "Simulasi",
+      scenario: "Senario tempat kerja",
       progress: "Kemajuan",
     },
     markAllRead: "Tanda semua sudah dibaca",
@@ -96,7 +96,7 @@ export const copy: Record<Locale, NotificationsCopy> = {
     emptyUnread: "Anda sudah membaca semuanya.",
     kinds: {
       lesson: {
-        label: "Pembelajaran",
+        label: "Pelajaran",
         title: (name) => `Pelajaran seterusnya: ${name}`,
         body: "Baca untuk mendapat 30 XP.",
         action: "Buka pelajaran",
@@ -108,7 +108,7 @@ export const copy: Record<Locale, NotificationsCopy> = {
         action: "Mula kuiz",
       },
       scenario: {
-        label: "Simulasi",
+        label: "Senario tempat kerja",
         title: (name) => `Cuba senario ini: ${name}`,
         body: "Buat keputusan dalam situasi tempat kerja dan lihat apa yang berlaku.",
         action: "Mula senario",

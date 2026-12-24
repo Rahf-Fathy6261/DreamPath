@@ -11,6 +11,8 @@ import { playEffect, prefersCalm } from "@/features/settings/effects";
 import { copy as dreamyCopy } from "@/content/i18n/sections/dreamy";
 import { useDreamyChat } from "@/features/dreamy/useDreamyChat";
 import { useProfileStore } from "@/features/profile/useProfileStore";
+import { useSettingsStore } from "@/features/settings/useSettingsStore";
+import { Button } from "@/components/ui";
 import { useLocale } from "@/lib/useLocale";
 
 const STORAGE_KEY = "dreampath_dreamy_pos";
@@ -45,6 +47,12 @@ export function AskDreamyOverlay() {
   const bubbleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const ambientIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const tipIndexRef = useRef(0);
+
+  // "Want me to hide?" Asked before hiding, so one stray tap never makes Dreamy disappear.
+  const [askHide, setAskHide] = useState(false);
+  const askHideRef = useRef(false);
+  const stayRef = useRef<HTMLButtonElement>(null);
+  const setSettings = useSettingsStore((state) => state.setSettings);
 
   // Drag physics refs
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -95,7 +103,7 @@ export function AskDreamyOverlay() {
     const scheduleNextTeaser = (initial = false) => {
       const delay = initial ? 3000 : 12000 + Math.random() * 6000;
       ambientIntervalRef.current = setTimeout(() => {
-        if (!isOpen && !dragRef.current?.hasDragged) {
+        if (!isOpen && !dragRef.current?.hasDragged && !askHideRef.current) {
           const tips = [t.introTip(nickname), ...t.tips];
           const nextTip = tips[tipIndexRef.current % tips.length];
           tipIndexRef.current += 1;
@@ -362,6 +370,8 @@ export function AskDreamyOverlay() {
   /** Dreamy pops like a bubble, then the chat grows from where it was. */
   const openChat = () => {
     hush();
+    askHideRef.current = false;
+    setAskHide(false);
     sparkle();
     playEffect("pop");
     if (prefersCalm()) {
@@ -387,6 +397,30 @@ export function AskDreamyOverlay() {
     chat.cheer(1400);
     setTimeout(() => setIsWaving(false), 1400);
   };
+
+  const openHideAsk = () => {
+    hush();
+    askHideRef.current = true;
+    setAskHide(true);
+    setMascotMood("surprised");
+    playEffect("pop");
+    requestAnimationFrame(() => stayRef.current?.focus());
+  };
+
+  const closeHideAsk = (hide: boolean) => {
+    askHideRef.current = false;
+    setAskHide(false);
+    if (!hide) {
+      chat.cheer(1400);
+      return;
+    }
+    setIsWaving(true);
+    setMascotMood("happy");
+    setTimeout(() => setSettings({ hideDreamy: true }), prefersCalm() ? 0 : 700);
+  };
+
+  // Taps on the hide controls must not start a drag or open the chat.
+  const keepTap = (e: React.PointerEvent) => e.stopPropagation();
 
   const handleCloseChat = () => {
     setIsOpen(false);
@@ -422,17 +456,60 @@ export function AskDreamyOverlay() {
             visibility: isReady ? "visible" : "hidden",
           }}
           title={t.mascotHint}
-          role="button"
-          tabIndex={0}
-          aria-label={t.askDreamy}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openChat();
-            }
-          }}
         >
-          {showAmbientBubble && !isDragging && (
+          {!isDragging && !askHide && (
+            <button
+              type="button"
+              onPointerDown={keepTap}
+              onPointerUp={keepTap}
+              onClick={openHideAsk}
+              aria-label={t.hide.button}
+              title={t.hide.button}
+              className="absolute -left-1 top-6 z-40 w-11 h-11 flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-none group"
+            >
+              <span className="w-8 h-8 rounded-full bg-surface-container-lowest border-2 border-outline text-on-surface shadow-float flex items-center justify-center transition group-hover:border-primary group-hover:text-primary group-focus-visible:ring-2 group-focus-visible:ring-primary">
+                <X className="w-4 h-4" strokeWidth={2.75} aria-hidden="true" />
+              </span>
+            </button>
+          )}
+
+          {askHide && (
+            <div
+              onPointerDown={keepTap}
+              onPointerUp={keepTap}
+              onKeyDown={(e) => e.key === "Escape" && closeHideAsk(false)}
+              className="absolute right-[88%] top-2 z-40 w-60 flex flex-col items-end gap-2 cursor-default animate-pop"
+            >
+              <div
+                role="alertdialog"
+                aria-labelledby="dreamy-hide-ask"
+                className="relative w-full rounded-3xl bg-surface-container-lowest text-on-surface border border-hairline shadow-float px-4 py-3"
+              >
+                <p id="dreamy-hide-ask" className="text-sm font-semibold leading-snug">
+                  {t.hide.ask}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-1.5 top-5 w-3 h-3 bg-surface-container-lowest border-t border-r border-hairline rotate-45"
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  size="md"
+                  variant="secondary"
+                  ref={stayRef}
+                  onClick={() => closeHideAsk(false)}
+                >
+                  {t.hide.no}
+                </Button>
+                <Button size="md" onClick={() => closeHideAsk(true)}>
+                  {t.hide.yes}
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {showAmbientBubble && !isDragging && !askHide && (
             <div className="absolute right-[85%] -top-3 max-w-[240px] bg-surface-container-lowest text-on-surface border border-hairline shadow-card rounded-2xl px-4 py-2 text-xs font-semibold select-none pointer-events-none animate-fade-in z-30 whitespace-nowrap hidden sm:flex items-center gap-1.5">
               <span>{bubbleText}</span>
               <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 bg-surface-container-lowest border-t border-r border-hairline rotate-45" />
@@ -442,6 +519,15 @@ export function AskDreamyOverlay() {
           <div
             key={isReady ? "shown" : "waiting"}
             className={isLeaving ? "mascot-leave" : "mascot-enter"}
+            role="button"
+            tabIndex={0}
+            aria-label={t.askDreamy}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openChat();
+              }
+            }}
           >
             <div
               className={`transition-transform duration-75 ${
