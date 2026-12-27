@@ -15,7 +15,6 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Badge, Button, Card } from "@/components/ui";
 import { CAREERS } from "@/content/careers";
 import { copy as landingCopy } from "@/content/i18n/sections/landing";
-import { copy as onboardingCopy } from "@/content/i18n/sections/onboarding";
 import { copy as sharedCopy } from "@/content/i18n/sections/shared";
 import { LandingBackdrop } from "@/features/onboarding/LandingBackdrop";
 import { useDemoEntry } from "@/features/onboarding/useDemoEntry";
@@ -30,7 +29,6 @@ export function LandingView() {
   const isMs = locale === "ms";
   const t = landingCopy[locale];
   const shared = sharedCopy[locale];
-  const errors = onboardingCopy[locale].errors;
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface select-none">
@@ -132,12 +130,6 @@ export function LandingView() {
               <span>{demo.submitting ? t.demoLoading : t.demo}</span>
             </Button>
           </div>
-
-          {demo.error && (
-            <p role="alert" className="text-xs font-semibold text-error">
-              {errors[demo.error]}
-            </p>
-          )}
         </div>
       </section>
 

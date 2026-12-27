@@ -4,7 +4,7 @@ import { useProfileStore } from "@/features/profile/useProfileStore";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 /** Ends the Supabase session, removing it from this device even when the network is down. */
-async function endSession(): Promise<void> {
+export async function endSession(): Promise<void> {
   try {
     await signOutStudent();
   } catch {

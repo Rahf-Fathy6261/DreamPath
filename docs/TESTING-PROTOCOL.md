@@ -39,7 +39,7 @@ facilitator, not in this repository.
 | Student A   | Form 1, healthcare and science    | `tester.form1@dreampath.example` |
 | Student B   | Form 2, software and technology   | `tester.form2@dreampath.example` |
 | Student C   | Form 3, choosing a Form 4 stream  | `tester.form3@dreampath.example` |
-| Quick demo  | Any (the **Demo Student** button) | `demo.student@dreampath.example` |
+| Quick demo  | Any (the **Demo Student** button) | None: starts at 0 XP each time   |
 
 For Form 4 or Form 5 participants, use a test account and let the student change the Form level in step 2.
 

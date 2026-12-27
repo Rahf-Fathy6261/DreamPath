@@ -27,7 +27,6 @@ export function EntryView() {
   const { updateProfile } = useProfileStore();
 
   const demo = useDemoEntry();
-  const { setError: setDemoError } = demo;
   // "Sign In" on the landing page arrives with ?mode=signin; a tab the student picks wins.
   const requestedTab = useSearchParams().get("mode") === "signin" ? "signin" : "register";
   const [chosenTab, setTab] = useState<"signin" | "register" | null>(null);
@@ -44,7 +43,6 @@ export function EntryView() {
   useLayoutEffect(
     () => () => {
       setTab(null);
-      setDemoError(null);
       setNickname("");
       setEmail("");
       setPassword("");
@@ -52,7 +50,7 @@ export function EntryView() {
       setSubmitting(false);
       setError(null);
     },
-    [setDemoError]
+    []
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -241,12 +239,12 @@ export function EntryView() {
             </label>
           )}
 
-          {(error ?? demo.error) && (
+          {error && (
             <p
               role="alert"
               className="text-xs font-semibold text-error bg-error-container px-3 py-2 rounded-lg"
             >
-              {errors[(error ?? demo.error)!]}
+              {errors[error]}
             </p>
           )}
 
