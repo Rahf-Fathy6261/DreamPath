@@ -52,9 +52,6 @@ function failure(errorCode: AuthErrorCode, usedSupabase = true): AuthActionResul
   return { ok: false, usedSupabase, errorCode };
 }
 
-const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL || "demo.student@dreampath.example";
-const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "DemoStudent123!";
-
 export async function signUpStudent(params: {
   nickname: string;
   email: string;
@@ -179,36 +176,6 @@ async function loadSignedInAccount(
   }
   await supabase.auth.signOut({ scope: "local" });
   return failure("setup_failed");
-}
-
-export async function signInDemoStudent(): Promise<AuthActionResult> {
-  if (!isSupabaseConfigured()) {
-    return { ok: true, usedSupabase: false };
-  }
-
-  const supabase = createSupabaseBrowserClient();
-  if (!supabase) {
-    return { ok: true, usedSupabase: false };
-  }
-
-  keepChosenLanguage();
-  try {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: DEMO_EMAIL,
-      password: DEMO_PASSWORD,
-    });
-
-    if (!error && data.user) {
-      return loadSignedInAccount(supabase, data.user.id);
-    }
-
-    // Drop any earlier student's session, so demo values are never synced into their account.
-    await supabase.auth.signOut({ scope: "local" });
-    // The demo account is missing or its password differs: the project needs seeding.
-    return failure(toAuthErrorCode(error) === "network" ? "network" : "setup_failed");
-  } catch (error) {
-    return failure(toAuthErrorCode(error));
-  }
 }
 
 export async function signOutStudent(): Promise<void> {

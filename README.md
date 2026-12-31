@@ -6,17 +6,18 @@ A bilingual (English and Bahasa Malaysia) career exploration web app for Malaysi
 
 **Live site:** https://dream-path-lime.vercel.app. Press **Try Demo Student** on the first page to look around without making an account.
 
-WIA2010 Human-Computer Interaction, group O2G2: Yik Sheng (leader), Nabila, Azzam, Bima, Orin, Tian Yu Hang, Jun Yu Chua and Vito, with three evaluators.
+WIA2010 Human-Computer Interaction, group O2G2, lecturer Dr. Nazean Jomhari. Team of 11, all of whom ran test sessions as evaluators: Yik Sheng (leader), Nabila, Orin, Rahf, Bima, Jun Yu, Fittri, Fan, Azzam, Vito and Tian Yuhang.
 
 ## Changes made after usability testing
 
-We tested the app with 22 participants (SUS mean 70.5, 92% task success) and changed only what the results pointed to:
+From 19 to 22 December 2026, 22 secondary school students did 10 tasks in moderated sessions, some face to face and the rest online with Dr. Nazean's permission. 93% of the 219 attempts succeeded (204), and the SUS mean was 68.0, exactly average (grade C). We changed only what the results pointed to:
 
-- **Clearer practice labels.** "Study" became "Lessons" and "Read a lesson", the quiz button reads "Take the quiz", and "Simulation" became "Workplace scenarios" (tasks T04, T07, T08).
-- **Read Aloud fixed and enlarged.** It picks the most natural voice on the device and says so when there is none (T08).
-- **Resume builder removed.** It had two of the three lowest success rates and could not save a PDF on iPad (T09, T10).
+- **"Study" became "Lessons" and "Read a lesson",** and the quiz button reads "Take the quiz" in full (T04, T07).
+- **"Simulation" became "Workplace scenarios"** everywhere, with a "Start scenario" button (T08).
+- **Read Aloud fixed and made bigger.** It picks the most natural voice on the device and shows a message when there is none (T08).
+- **Resume builder removed.** T09 and T10 had two of the three lowest success rates (82% and 86%), and the PDF could not be saved on iPad. It was removed with Dr. Nazean's agreement.
 - **A hide button on Dreamy that asks first,** because evaluators saw him cover content and draw wrong clicks.
-- **Dreamy's guide on first sign-in.** Eight short steps in three parts walk through the site, with an optional recorded voice made with [ElevenLabs](https://elevenlabs.io) (T02 and hints across all tasks).
+- **Dreamy's guide on first sign-in.** 8 short steps in 3 parts (Get started, Practise, Make it yours) walk through the site. It can be skipped or replayed from Settings, and has an optional recorded voice made with [ElevenLabs](https://elevenlabs.io) (T02 and hints across all tasks).
 
 ## Setup
 

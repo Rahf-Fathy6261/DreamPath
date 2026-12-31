@@ -537,6 +537,20 @@
 
 ---
 
+### T-39: Demo Student Always Starts at 0
+
+- **Concern:** Demo Student signed in to one shared account, so a visitor saw the progress of whoever used it before. It now starts a new student in this browser each time, without an account.
+- **Files:** `src/features/onboarding/{useDemoEntry,resetStudentStores}.ts`, `src/features/onboarding/{LandingView,EntryView}.tsx`, `src/features/auth/authActions.ts`, `src/features/settings/accountActions.ts`, `tests/demo-entry.test.ts`, `SPEC.md`, `docs/TESTING-PROTOCOL.md`
+- **Blocked by:** T-38
+- **Change type:** `behaviour change`
+- **Acceptance criteria:**
+  - [x] Try Demo Student starts at 0 XP with no finished activities, including the second time on the same device.
+  - [x] It signs out any account on the device first, and saves nothing to Supabase.
+  - [x] Sign In and Create Account are unchanged, except that a new account on a used device also gets Dreamy's guide.
+  - [x] `format:check`, `lint`, `typecheck`, `test` and `build` pass.
+
+---
+
 ## Deferred / Post-MVP
 
 Per the Cut Order in `docs/INTERVIEW-NOTES.md`, the following stretch/polish items are deferred until after `T-21`–`T-31` are complete:
